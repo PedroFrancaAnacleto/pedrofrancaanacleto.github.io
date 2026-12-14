@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro Anacleto · Dados</title>
+<meta name="claude:search" content="Portfólio profissional de dados em uma página, com barra lateral fixa e botão para alternar todo o conteúdo entre português e inglês: apresentação, mapa de competências por categorias, espaço para projetos, formação e contato. Visual sóbrio em branco, grafite e azul-petróleo, parecido com um currículo online bilíngue.">
+<meta name="description" content="Pedro França Anacleto: Data Technical Lead | Data Generalist">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111417);--ink:light-dark(#1b1f24,#e6e8eb);--soft:light-dark(#59616b,#a2aab3);
+--line:light-dark(#e3e6e9,#2a3036);--acc:light-dark(#1d4e63,#7fb6cc);--accbar:light-dark(#1d4e63,#5e9bb3);--bar:light-dark(#9aa5b0,#4d5761);--tag:light-dark(#f1f3f4,#1e2328);
+--gold:light-dark(#b8902a,#d9b44a);--gold-bg:light-dark(#f8edc9,#3a3016);--gold-ink:light-dark(#5c4510,#f3dc95)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600}
+h1,h2{font-family:"IBM Plex Serif",Georgia,serif;line-height:1.1}
+p{margin:0}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+
+.page{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);max-width:1240px;margin:0 auto}
+
+/* barra lateral */
+aside{position:sticky;top:0;align-self:start;height:100vh;padding:48px 32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px}
+aside h1{font-size:30px}
+.title{color:var(--soft);font-size:15.5px;margin-top:10px;line-height:1.45}
+nav ul,.contact ul{list-style:none;margin:0;padding:0}
+nav a{display:block;padding:7px 0;color:var(--soft);font-size:15.5px;border-left:2px solid transparent;padding-left:12px;margin-left:-14px}
+nav a:hover{color:var(--ink);text-decoration:none;border-left-color:var(--line)}
+.contact{margin-top:auto;font-size:15px}
+.contact li{padding:4px 0}
+.contact span{display:block;color:var(--soft);font-size:13.5px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;align-self:flex-start}
+.lang button{font:500 14px "IBM Plex Sans",sans-serif;min-height:40px;min-width:52px;padding:0 12px;border:0;background:transparent;color:var(--soft);cursor:pointer}
+.lang button+button{border-left:1px solid var(--line)}
+.lang button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+
+/* conteúdo */
+main{padding:48px clamp(16px,5vw,64px) 64px}
+section{padding-block:40px;border-bottom:1px solid var(--line)}
+section:first-child{padding-top:0}
+section:last-child{border-bottom:0}
+h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:8px}
+.note{color:var(--soft);max-width:64ch}
+.about{font-size:18px;max-width:64ch;line-height:1.65}
+.about+.about{margin-top:14px;font-size:16.5px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 0;border-top:1px solid var(--line)}
+.facts div{padding:16px 16px 0 0}
+.facts dt{font-size:13.5px;color:var(--soft)}
+.facts dd{margin:2px 0 0;font-weight:600}
+
+/* competências */
+.onto{margin-top:28px;display:grid;gap:28px}
+.genus{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:20px}
+.genus>header h3{font-family:"IBM Plex Serif",Georgia,serif;font-size:19px}
+.genus>header p{font-size:14px;color:var(--soft);margin-top:6px}
+.species{border-left:1px solid var(--line);padding-left:20px;display:grid;gap:14px}
+.species h4{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--soft)}
+.items{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.items li{position:relative;font-size:14.5px;padding:3px 10px;border-radius:4px;background:var(--tag);border:1px solid var(--line);cursor:default;transition:background-color .15s,border-color .15s,color .15s}
+.items li:hover,.items li:focus-visible{background:var(--gold-bg);border-color:var(--gold);color:var(--gold-ink);outline:none}
+.tip{position:absolute;left:0;bottom:calc(100% + 8px);z-index:10;width:max-content;max-width:min(280px,80vw);padding:8px 12px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.45;box-shadow:0 4px 14px rgb(0 0 0/.18);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.tip::after{content:"";position:absolute;top:100%;left:14px;border:6px solid transparent;border-top-color:var(--ink)}
+.items li:hover .tip,.items li:focus-visible .tip{opacity:1;visibility:visible;transform:none}
+
+/* projetos */
+.projects{margin-top:24px}
+.project{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.project h3{font-size:18px}
+.project .meta{font-size:14px;color:var(--soft);text-align:right}
+.project p{grid-column:1/-1;color:var(--soft);font-size:15.5px}
+.project .links{grid-column:1/-1;display:flex;gap:18px;font-size:15px}
+.empty{margin-top:24px;border:1px dashed var(--line);border-radius:6px;padding:28px;color:var(--soft);text-align:center}
+
+/* formação */
+.edu{margin-top:24px}
+.edu div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--line)}
+.edu strong{font-weight:600}
+.edu span{color:var(--soft);font-size:14.5px;text-align:right}
+footer{color:var(--soft);font-size:13.5px;padding-top:32px}
+
+@media(max-width:900px){
+.page{grid-template-columns:minmax(0,1fr)}
+aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:32px max(5vw,16px)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{border-left:0;padding-left:0;margin-left:0}
+.contact{margin-top:0}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+.genus{grid-template-columns:minmax(0,1fr);gap:8px}
+.species{border-left:0;padding-left:0}
+.project,.edu div{grid-template-columns:minmax(0,1fr)}
+.project .meta,.edu span{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.items li,.tip{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<aside>
+  <div>
+    <h1>Pedro França Anacleto</h1>
+    <p class="title" data-t="title">Data Technical Lead<br>Data Generalist<br>São Paulo, Brasil</p>
+  </div>
+  <div class="lang" role="group" aria-label="Idioma" data-t-label="langLabel">
+    <button type="button" id="lang-pt" data-lang="pt" aria-pressed="true">PT</button>
+    <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <nav aria-label="Seções" data-t-label="navLabel">
+    <ul>
+      <li><a href="#sobre" data-t="navAbout">Sobre</a></li>
+      <li><a href="#competencias" data-t="navSkills">Competências</a></li>
+      <li><a href="#projetos" data-t="navProjects">Projetos</a></li>
+      <li><a href="#formacao" data-t="navEdu">Formação</a></li>
+    </ul>
+  </nav>
+  <div class="contact">
+    <ul>
+      <li><a href="https://linkedin.com/in/pedrofanacleto">LinkedIn</a><span>linkedin.com/in/pedrofanacleto</span></li>
+      <li><a href="https://github.com/pedrofrancaanacleto">GitHub</a><span>github.com/pedrofrancaanacleto</span></li>
+      <li><a href="mailto:mainpedro@gmail.com">E-mail</a><span>mainpedro@gmail.com</span></li>
+    </ul>
+  </div>
+</aside>
+
+<main>
+
+<section id="sobre">
+  <h2 data-t="navAbout">Sobre</h2>
+  <p class="about" data-t="about1">Profissional de dados com mais de cinco anos de experiência em Business Intelligence, engenharia e arquitetura de dados, com formação em Estatística.</p>
+  <p class="about" data-t="about2">Atuo com ferramentas de ponta desde o estágio inicial em ingestão, tratamento e estruturação de dados, até o desenvolvimento de indicadores e métricas; se posicionando como a interface entre as áreas de negócio a fim de transformar dados e suas regras de negócio em informação confiável para a gestão.</p>
+  <dl class="facts">
+    <div><dt data-t="f1t">Atuação atual</dt><dd data-t="f1d">Liderança técnica de dados</dd></div>
+    <div><dt data-t="f2t">Formação</dt><dd data-t="f2d">Estatística</dd></div>
+    <div><dt data-t="f3t">Especialização</dt><dd data-t="f3d">Arquitetura de Dados</dd></div>
+    <div><dt data-t="f4t">Idiomas</dt><dd data-t="f4d">Português nativo; Inglês fluente</dd></div>
+  </dl>
+</section>
+
+<section id="competencias">
+  <h2 data-t="navSkills">Competências</h2>
+  <p class="note" data-t="skillsNote">Organizadas do geral ao específico: cada categoria se divide em subcategorias, e cada uma reúne as ferramentas, linguagens ou práticas que pertencem a ela.</p>
+  <div class="onto" id="onto"></div>
+</section>
+
+<section id="projetos">
+  <h2 data-t="navProjects">Projetos</h2>
+  <p class="note" data-t="projNote">Estudos de caso com código, modelo de dados e decisões técnicas publicados no GitHub.</p>
+  <div id="projects"></div>
+</section>
+
+<section id="formacao">
+  <h2 data-t="navEdu">Formação</h2>
+  <div class="edu" id="edu"></div>
+  <footer>© 2026 Pedro França Anacleto</footer>
+</section>
+
+</main>
+</div>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* Textos fixos da página, em português (pt) e inglês (en) */
+  const ui = {
+    pt: {
+      docTitle: 'Pedro França Anacleto · Portfólio de Dados',
+      metaDesc: 'Pedro França Anacleto: Data Technical Lead | Data Generalist',
+      title: 'Data Technical Lead<br>Data Generalist<br>São Paulo, Brasil',
+      langLabel: 'Idioma', navLabel: 'Seções',
+      navAbout: 'Sobre', navSkills: 'Competências', navProjects: 'Projetos', navEdu: 'Formação',
+      about1: 'Profissional de dados com mais de cinco anos de experiência em Business Intelligence, engenharia e arquitetura de dados, com formação em Estatística.',
+      about2: 'Atuo com ferramentas de ponta desde o estágio inicial em ingestão, tratamento e estruturação de dados, até o desenvolvimento de indicadores e métricas; se posicionando como a interface entre as áreas de negócio a fim de transformar dados e suas regras de negócio em informação confiável para a gestão.',
+      f1t: 'Atuação atual', f1d: 'Liderança técnica de dados',
+      f2t: 'Formação', f2d: 'Estatística',
+      f3t: 'Especialização', f3d: 'Arquitetura de Dados',
+      f4t: 'Idiomas', f4d: 'Português nativo; Inglês fluente',
+      skillsNote: 'Organizadas do geral ao específico: cada categoria se divide em subcategorias, e cada uma reúne as ferramentas, linguagens ou práticas que pertencem a ela.',
+      projNote: 'Estudos de caso com código, modelo de dados e decisões técnicas publicados no GitHub.',
+      empty: 'Os primeiros estudos de caso serão publicados aqui.',
+      caseStudy: 'Estudo de caso', repo: 'Repositório',
+      tipEmpty: 'Descrição em breve.'
+    },
+    en: {
+      docTitle: 'Pedro França Anacleto · Data Portfolio Showcase',
+      metaDesc: 'Pedro França Anacleto: Data Technical Lead | Data Generalist',
+      title: 'Data Technical Lead<br>Data Generalist<br>São Paulo, Brazil',
+      langLabel: 'Language', navLabel: 'Sections',
+      navAbout: 'About', navSkills: 'Skills', navProjects: 'Projects', navEdu: 'Education',
+      about1: 'Data professional with over five years of experience in Business Intelligence, data engineering and data architecture, with a degree in Statistics.',
+      about2: 'I work with industry-leading tools across the whole data lifecycle, from ingestion, cleansing and structuring to the development of indicators and metrics, acting as the bridge to business teams to turn data and its business rules into reliable information for management.',
+      f1t: 'Current role', f1d: 'Data technical leadership',
+      f2t: 'Education', f2d: 'Statistics',
+      f3t: 'Specialization', f3d: 'Data Architecture',
+      f4t: 'Languages', f4d: 'Portuguese, English',
+      skillsNote: 'Organized from general to specific: each category splits into subcategories, and each subcategory groups the tools, languages or practices that belong to it.',
+      projNote: 'Case studies with code, data model and technical decisions published on GitHub.',
+      empty: 'The first case studies will be published here.',
+      caseStudy: 'Case study', repo: 'Repository',
+      tipEmpty: 'Description coming soon.'
+    }
+  };
+
+  /* Competências: categoria > subcategoria > itens. Nomes de ferramentas não mudam entre idiomas */
+  const onto = [
+    {g:{pt:'Linguagens', en:'Languages'}, n:{pt:'O que escrevo para consultar, transformar e calcular dados.', en:'What I write to query, transform and compute data.'}, sp:[
+      {t:{pt:'Consulta e transformação', en:'Querying and transformation'}, i:['SQL','Power Query (M)', 'SSIS Expressions']},
+      {t:{pt:'Cálculo analítico', en:'Analytical calculation'}, i:['DAX']},
+      {t:{pt:'Programação e estatística', en:'Programming and statistics'}, i:['Python','R']}
+    ]},
+    {g:{pt:'Ferramentas', en:'Tools'}, n:{pt:'Onde os dados são armazenados, movidos e apresentados.', en:'Where data is stored, moved and presented.'}, sp:[
+      {t:{pt:'Visualização de Dados', en:'Data Visualization'}, i:['Power BI Desktop','Power BI Service','Tabular Editor']},
+      {t:{pt:'Ingestão de Dados', en:'Data Ingestion'}, i:['Azure Data Factory','SSIS','Dataiku DSS']},
+      {t:{pt:'Armazenamento', en:'Storage'}, i:['SQL Server','Azure SQL','PostgreSQL','Oracle','Cognite Data Fusion']},
+      {t:{pt:'Automação', en:'Automation'}, i:['Power Automate','Power Apps']},
+      {t:{pt:'Versionamento e entrega', en:'Version control and delivery'}, i:['Git','GitHub',{pt:'CI/CD com GitHub', en:'CI/CD with GitHub'}]}
+    ]},
+    {g:{pt:'Métodos e práticas', en:'Methods and practices'}, n:{pt:'Como o trabalho é desenhado, garantido e gerido.', en:'How the work is designed, assured and managed.'}, sp:[
+      {t:{pt:'Arquitetura de dados', en:'Data architecture'}, i:['Data Warehouse',{pt:'Modelagem dimensional', en:'Dimensional modeling'},{pt:'ETL e ELT', en:'ETL and ELT'}]},
+      {t:{pt:'Governança', en:'Governance'}, i:[{pt:'Dicionários de dados', en:'Data dictionaries'},{pt:'Qualidade de dados', en:'Data quality'},{pt:'Rastreabilidade', en:'Traceability'},{pt:'Governança do Power BI Service', en:'Power BI Service governance'}]},
+      {t:{pt:'Análise', en:'Analysis'}, i:[{pt:'Estatística', en:'Statistics'},{pt:'KPIs e relatórios gerenciais', en:'KPIs and management reporting'},{pt:'Tradução de demandas de negócio', en:'Translating business requirements'}]},
+      {t:{pt:'Gestão', en:'Management'}, i:[{pt:'Liderança técnica', en:'Technical leadership'},{pt:'Scrum e Kanban', en:'Scrum and Kanban'},'Lean Six Sigma']}
+    ]},
+    {g:{pt:'Domínios de negócio', en:'Business domains'}, n:{pt:'Setores em que já entreguei projetos de dados.', en:'Industries where I have delivered data projects.'}, sp:[
+      {t:{pt:'Energia', en:'Energy'}, i:[{pt:'Distribuição e geração elétrica', en:'Power distribution and generation'},{pt:'Óleo e gás', en:'Oil and gas'}]},
+      {t:{pt:'Indústria', en:'Manufacturing'}, i:[{pt:'Têxtil', en:'Textiles'}]},
+      {t:{pt:'Serviços', en:'Services'}, i:[{pt:'Telecomunicações', en:'Telecommunications'},{pt:'Educação e editorial', en:'Education and publishing'}]}
+    ]}
+  ];
+
+
+  /* Textos das tooltips de cada competência. Preencha pt e en; enquanto ficarem vazios,
+     a tooltip mostra o aviso padrão (tipEmpty). A chave é o nome do item em português. */
+  const tips = {
+    'SQL':                             {pt:'T-SQL e P-SQL', en:''},
+    'Power Query (M)':                 {pt:'', en:''},
+    'SSIS Expressions':                {pt:'', en:''},
+    'DAX':                             {pt:'', en:''},
+    'Python':                          {pt:'', en:''},
+    'R':                               {pt:'', en:''},
+    'Power BI Desktop':                {pt:'', en:''},
+    'Power BI Service':                {pt:'', en:''},
+    'Tabular Editor':                  {pt:'', en:''},
+    'Azure Data Factory':              {pt:'', en:''},
+    'SSIS':                            {pt:'', en:''},
+    'Dataiku DSS':                     {pt:'', en:''},
+    'SQL Server':                      {pt:'', en:''},
+    'Azure SQL':                       {pt:'', en:''},
+    'PostgreSQL':                      {pt:'', en:''},
+    'Oracle':                          {pt:'', en:''},
+    'Cognite Data Fusion':             {pt:'', en:''},
+    'Power Automate':                  {pt:'', en:''},
+    'Power Apps':                      {pt:'', en:''},
+    'Git':                             {pt:'', en:''},
+    'GitHub':                          {pt:'', en:''},
+    'CI/CD com GitHub':                {pt:'', en:''},
+    'Data Warehouse':                  {pt:'', en:''},
+    'Modelagem dimensional':           {pt:'', en:''},
+    'ETL e ELT':                       {pt:'', en:''},
+    'Dicionários de dados':            {pt:'', en:''},
+    'Qualidade de dados':              {pt:'', en:''},
+    'Rastreabilidade':                 {pt:'', en:''},
+    'Governança do Power BI Service':  {pt:'', en:''},
+    'Estatística':                     {pt:'', en:''},
+    'KPIs e relatórios gerenciais':    {pt:'', en:''},
+    'Tradução de demandas de negócio': {pt:'', en:''},
+    'Liderança técnica':               {pt:'', en:''},
+    'Scrum e Kanban':                  {pt:'', en:''},
+    'Lean Six Sigma':                  {pt:'', en:''},
+    'Distribuição e geração elétrica': {pt:'', en:''},
+    'Óleo e gás':                      {pt:'', en:''},
+    'Têxtil':                          {pt:'', en:''},
+    'Telecomunicações':                {pt:'', en:''},
+    'Educação e editorial':            {pt:'', en:''}
+  };
+
+  const edu = [
+    {pt:['Bacharelado em Estatística','FMU · 2021–2024'], en:['Bachelor of Science in Statistics','FMU · 2021–2024']},
+    {pt:['Pós-graduação em Arquitetura de Dados','PUC Minas · 2025–2026, em andamento'], en:['Graduate certificate in Data Architecture','PUC Minas · 2025–2026, in progress']},
+    {pt:['Licenciatura em Filosofia','UNICID · 2024–2027, em andamento'], en:['Bachelor of Arts in Philosophy','UNICID · 2024–2027, in progress']}
+  ];
+
+  /* Projetos: adicione um objeto por projeto, com textos nos dois idiomas. Exemplo:
+     {year:'2027', stack:'Power BI, Fabric', repo:'https://github.com/...', page:'projetos/nome.html',
+      pt:{title:'Nome do projeto', summary:'Uma ou duas frases sobre o problema e o resultado.'},
+      en:{title:'Project name', summary:'One or two sentences on the problem and the result.'}} */
+  const projects = [];
+
+  const tr = (v, L) => typeof v === 'string' ? v : v[L];
+
+  function render(L) {
+    const T = ui[L];
+    document.documentElement.lang = L === 'pt' ? 'pt-BR' : 'en';
+    document.title = T.docTitle;
+    document.querySelector('meta[name=description]').content = T.metaDesc;
+    document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = T[el.dataset.t]; });
+    document.querySelectorAll('[data-t-label]').forEach(el => { el.setAttribute('aria-label', T[el.dataset.tLabel]); });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === L)));
+
+    let n = 0;
+    document.getElementById('onto').innerHTML = onto.map(c => `
+      <div class="genus">
+        <header><h3>${esc(c.g[L])}</h3><p>${esc(c.n[L])}</p></header>
+        <div class="species">${c.sp.map(s => `
+          <div><h4>${esc(s.t[L])}</h4><ul class="items">${s.i.map(x => { const k = tr(x, 'pt'), tip = (tips[k] && tips[k][L]) || T.tipEmpty, id = 'tip-' + (n++); return `<li tabindex="0" aria-describedby="${id}">${esc(tr(x, L))}<span class="tip" role="tooltip" id="${id}">${esc(tip)}</span></li>`; }).join('')}</ul></div>`).join('')}
+        </div>
+      </div>`).join('');
+
+    document.getElementById('edu').innerHTML = edu.map(e => `<div><strong>${esc(e[L][0])}</strong><span>${esc(e[L][1])}</span></div>`).join('');
+
+    document.getElementById('projects').innerHTML = projects.length
+      ? `<div class="projects">${projects.map(p => { const x = p[L] || p.pt; return `
+          <article class="project">
+            <h3>${esc(x.title)}</h3>
+            <span class="meta">${esc(p.year || '')}${p.stack ? ' · ' + esc(p.stack) : ''}</span>
+            <p>${esc(x.summary || '')}</p>
+            <div class="links">${p.page ? `<a href="${esc(p.page)}">${T.caseStudy}</a>` : ''}${p.repo ? `<a href="${esc(p.repo)}">${T.repo}</a>` : ''}</div>
+          </article>`; }).join('')}</div>`
+      : `<div class="empty">${T.empty}</div>`;
+  }
+
+  let lang = 'pt';
+  try { const saved = localStorage.getItem('lang'); if (saved === 'pt' || saved === 'en') lang = saved; } catch (e) {}
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    render(lang);
+  }));
+  render(lang);
+}
+</script>
+</body>
+</html>
