@@ -1,0 +1,5 @@
+*.bak
+*.antes-*.html
+.vscode/
+Thumbs.db
+desktop.ini
