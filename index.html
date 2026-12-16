@@ -53,6 +53,16 @@ h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:8px}
 .about{font-size:18px;max-width:64ch;line-height:1.65}
 .about+.about{margin-top:14px;font-size:16.5px;color:var(--soft)}
 
+/* seções recolhíveis */
+.sec-h{margin-bottom:8px}
+.sec-toggle{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;cursor:pointer;font:inherit;color:inherit;border-radius:4px}
+.sec-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.chev{flex:none;width:28px;height:28px;padding:4px;border-radius:6px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s,stroke .15s,background-color .15s}
+.sec-toggle:hover .chev{stroke:var(--acc);background:var(--tag)}
+.sec-toggle[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.sec-toggle[aria-expanded=false]{margin-bottom:-8px}
+.sec-body[hidden]{display:none}
+
 /* competências */
 .onto{margin-top:28px;display:grid;gap:28px}
 .genus{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:20px}
@@ -127,7 +137,7 @@ nav a{border-left:0;padding-left:0;margin-left:0}
 .project,.edu div{grid-template-columns:minmax(0,1fr)}
 .project .meta,.edu span{text-align:left}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.items li,.tip,.cred{transition:none}.cred:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chev{transition:none}.items li,.tip,.cred{transition:none}.cred:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -163,25 +173,32 @@ nav a{border-left:0;padding-left:0;margin-left:0}
 <main>
 
 <section id="sobre">
-  <h2 data-t="navAbout">Sobre</h2>
+  <h2 class="sec-h"><button type="button" class="sec-toggle" aria-expanded="true" aria-controls="sobre-body"><span data-t="navAbout">Sobre</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+  <div class="sec-body" id="sobre-body">
   <p class="about" data-t="about1">Profissional de dados com mais de cinco anos de experiência em Business Intelligence, engenharia e arquitetura de dados, com formação em Estatística.</p>
   <p class="about" data-t="about2">Atuo com ferramentas de ponta desde o estágio inicial em ingestão, tratamento e estruturação de dados, até o desenvolvimento de indicadores e métricas; se posicionando como a interface entre as áreas de negócio a fim de transformar dados e suas regras de negócio em informação confiável para a gestão.</p>
+  </div>
 </section>
 
 <section id="competencias">
-  <h2 data-t="navSkills">Competências</h2>
+  <h2 class="sec-h"><button type="button" class="sec-toggle" aria-expanded="true" aria-controls="competencias-body"><span data-t="navSkills">Competências</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+  <div class="sec-body" id="competencias-body">
   <p class="note" data-t="skillsNote">Organizadas do geral ao específico: cada categoria se divide em subcategorias, e cada uma reúne as ferramentas, linguagens ou práticas que pertencem a ela.</p>
   <div class="onto" id="onto"></div>
+  </div>
 </section>
 
 <section id="projetos">
-  <h2 data-t="navProjects">Projetos</h2>
+  <h2 class="sec-h"><button type="button" class="sec-toggle" aria-expanded="true" aria-controls="projetos-body"><span data-t="navProjects">Projetos</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+  <div class="sec-body" id="projetos-body">
   <p class="note" data-t="projNote">Estudos de caso com código, modelo de dados e decisões técnicas publicados no GitHub.</p>
   <div id="projects"></div>
+  </div>
 </section>
 
 <section id="certificacoes">
-  <h2 data-t="navCerts">Certificações</h2>
+  <h2 class="sec-h"><button type="button" class="sec-toggle" aria-expanded="true" aria-controls="certificacoes-body"><span data-t="navCerts">Certificações</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+  <div class="sec-body" id="certificacoes-body">
   <p class="note" data-t="certNote">Credenciais emitidas pelos próprios fornecedores das tecnologias, todas com verificação pública.</p>
   <div class="tier">
     <div class="tier-head"><h3 data-t="tier1">Certificações profissionais</h3><span class="count" id="c1"></span><p data-t="tier1Note">Obtidas por avaliação com nota mínima de aprovação, emitidas pelo fabricante da plataforma ou por organismo de testes padronizados.</p></div>
@@ -192,11 +209,14 @@ nav a{border-left:0;padding-left:0;margin-left:0}
     <ul class="courses" id="courses"></ul>
   </div>
   <p class="crit" data-t="certCrit">Critério de classificação: emissor oficial da tecnologia, avaliação obrigatória com nota de corte e credencial verificável por identificador único.</p>
+  </div>
 </section>
 
 <section id="formacao">
-  <h2 data-t="navEdu">Formação</h2>
+  <h2 class="sec-h"><button type="button" class="sec-toggle" aria-expanded="true" aria-controls="formacao-body"><span data-t="navEdu">Formação</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+  <div class="sec-body" id="formacao-body">
   <div class="edu" id="edu"></div>
+  </div>
   <footer>© 2026 Pedro França Anacleto</footer>
 </section>
 
@@ -399,6 +419,21 @@ nav a{border-left:0;padding-left:0;margin-left:0}
           </article>`; }).join('')}</div>`
       : `<div class="empty">${T.empty}</div>`;
   }
+
+  /* Seções recolhíveis: o título abre e fecha; links do menu abrem a seção de destino */
+  const setOpen = (btn, open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+  };
+  document.querySelectorAll('.sec-toggle').forEach(btn => btn.addEventListener('click', () => setOpen(btn, btn.getAttribute('aria-expanded') !== 'true')));
+  const openFromHash = hash => {
+    const sec = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    const btn = sec && sec.querySelector('.sec-toggle');
+    if (btn) setOpen(btn, true);
+  };
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => a.addEventListener('click', () => openFromHash(a.getAttribute('href'))));
+  window.addEventListener('hashchange', () => openFromHash(location.hash));
+  openFromHash(location.hash);
 
   let lang = 'pt';
   try { const saved = localStorage.getItem('lang'); if (saved === 'pt' || saved === 'en') lang = saved; } catch (e) {}
