@@ -79,6 +79,35 @@ h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:8px}
 .project .links{grid-column:1/-1;display:flex;gap:18px;font-size:15px}
 .empty{margin-top:24px;border:1px dashed var(--line);border-radius:6px;padding:28px;color:var(--soft);text-align:center}
 
+/* certificados */
+.tier{margin-top:28px}
+.tier-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tier-head h3{font-family:"IBM Plex Serif",Georgia,serif;font-size:19px}
+.tier-head p{font-size:14px;color:var(--soft);max-width:60ch;flex-basis:100%;margin-top:4px}
+.count{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.creds{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.cred{position:relative;display:flex;flex-direction:column;gap:10px;padding:18px 18px 16px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;background:var(--bg);transition:border-color .15s,box-shadow .15s,transform .15s}
+.cred:hover{border-color:var(--gold);box-shadow:0 6px 20px rgb(0 0 0/.08);transform:translateY(-2px)}
+.cred .top{display:flex;align-items:center;gap:10px}
+.mono{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:var(--gold-bg);color:var(--gold-ink);font:600 14px "IBM Plex Sans",sans-serif;letter-spacing:.02em}
+.issuer{font-size:13.5px;color:var(--soft);line-height:1.3}
+.issuer b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.cred h4{margin:0;font-size:16.5px;font-weight:600;line-height:1.35}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:12.5px;padding:2px 8px;border-radius:4px;background:var(--tag);border:1px solid var(--line);color:var(--soft)}
+.badge.lvl{background:var(--gold-bg);border-color:var(--gold);color:var(--gold-ink);font-weight:600}
+.cred .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft)}
+.cred time,.courses time{white-space:nowrap}
+.verify{font-weight:500;font-size:14px;white-space:nowrap}
+.verify::after{content:" ↗"}
+.cred .verify::before{content:"";position:absolute;inset:0;border-radius:8px}
+.courses{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.courses li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.courses strong{font-weight:600}
+.courses .by{display:block;font-size:13.5px;color:var(--soft)}
+.courses time{font-size:14px;color:var(--soft)}
+.crit{margin-top:24px;font-size:13.5px;color:var(--soft);max-width:72ch}
+
 /* formação */
 .edu{margin-top:24px}
 .edu div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -95,12 +124,14 @@ nav a{border-left:0;padding-left:0;margin-left:0}
 .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:640px){
+.courses li{grid-template-columns:minmax(0,1fr) auto}
+.courses time{grid-row:2;grid-column:1}
 .genus{grid-template-columns:minmax(0,1fr);gap:8px}
 .species{border-left:0;padding-left:0}
 .project,.edu div{grid-template-columns:minmax(0,1fr)}
 .project .meta,.edu span{text-align:left}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.items li,.tip{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.items li,.tip,.cred{transition:none}.cred:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -109,7 +140,7 @@ nav a{border-left:0;padding-left:0;margin-left:0}
 <aside>
   <div>
     <h1>Pedro França Anacleto</h1>
-    <p class="title" data-t="title">Data Technical Lead<br>Data Generalist<br>São Paulo, Brasil</p>
+    <p class="title" data-t="title">Data Technical Lead<br>Data Generalist<br>AI Engineer<br>Statistician</p>
   </div>
   <div class="lang" role="group" aria-label="Idioma" data-t-label="langLabel">
     <button type="button" id="lang-pt" data-lang="pt" aria-pressed="true">PT</button>
@@ -120,6 +151,7 @@ nav a{border-left:0;padding-left:0;margin-left:0}
       <li><a href="#sobre" data-t="navAbout">Sobre</a></li>
       <li><a href="#competencias" data-t="navSkills">Competências</a></li>
       <li><a href="#projetos" data-t="navProjects">Projetos</a></li>
+      <li><a href="#certificacoes" data-t="navCerts">Certificações</a></li>
       <li><a href="#formacao" data-t="navEdu">Formação</a></li>
     </ul>
   </nav>
@@ -158,6 +190,20 @@ nav a{border-left:0;padding-left:0;margin-left:0}
   <div id="projects"></div>
 </section>
 
+<section id="certificacoes">
+  <h2 data-t="navCerts">Certificações</h2>
+  <p class="note" data-t="certNote">Credenciais emitidas pelos próprios fornecedores das tecnologias, todas com verificação pública.</p>
+  <div class="tier">
+    <div class="tier-head"><h3 data-t="tier1">Certificações profissionais</h3><span class="count" id="c1"></span><p data-t="tier1Note">Obtidas por avaliação com nota mínima de aprovação, emitidas pelo fabricante da plataforma ou por organismo de testes padronizados.</p></div>
+    <ul class="creds" id="certs"></ul>
+  </div>
+  <div class="tier">
+    <div class="tier-head"><h3 data-t="tier2">Cursos e trilhas de capacitação</h3><span class="count" id="c2"></span><p data-t="tier2Note">Certificados de conclusão que comprovam conhecimento aplicado em ferramentas e fundamentos da área.</p></div>
+    <ul class="courses" id="courses"></ul>
+  </div>
+  <p class="crit" data-t="certCrit">Critério de classificação: emissor oficial da tecnologia, avaliação obrigatória com nota de corte e credencial verificável por identificador único.</p>
+</section>
+
 <section id="formacao">
   <h2 data-t="navEdu">Formação</h2>
   <div class="edu" id="edu"></div>
@@ -176,9 +222,16 @@ nav a{border-left:0;padding-left:0;margin-left:0}
     pt: {
       docTitle: 'Pedro França Anacleto · Portfólio de Dados',
       metaDesc: 'Pedro França Anacleto: Data Technical Lead | Data Generalist',
-      title: 'Data Technical Lead<br>Data Generalist<br>São Paulo, Brasil',
+      title: 'Liderança Técnica de Dados<br>Generalista de Dados<br>Engenheiro de IA<br>Estatístico',
       langLabel: 'Idioma', navLabel: 'Seções',
-      navAbout: 'Sobre', navSkills: 'Competências', navProjects: 'Projetos', navEdu: 'Formação',
+      navAbout: 'Sobre', navSkills: 'Competências', navProjects: 'Projetos', navCerts: 'Certificações', navEdu: 'Formação',
+      certNote: 'Credenciais emitidas pelos próprios fornecedores das tecnologias, todas com verificação pública.',
+      tier1: 'Certificações profissionais',
+      tier1Note: 'Obtidas por avaliação com nota mínima de aprovação, emitidas pelo fabricante da plataforma ou por organismo de testes padronizados.',
+      tier2: 'Cursos e trilhas de capacitação',
+      tier2Note: 'Certificados de conclusão que comprovam conhecimento aplicado em ferramentas e fundamentos da área.',
+      certCrit: 'Critério de classificação: emissor oficial da tecnologia, avaliação obrigatória com nota de corte e credencial verificável por identificador único.',
+      verify: 'Verificar credencial', verifyAria: 'Verificar credencial: ', issued: 'Emitido em', items1: 'credenciais', items2: 'certificados',
       about1: 'Profissional de dados com mais de cinco anos de experiência em Business Intelligence, engenharia e arquitetura de dados, com formação em Estatística.',
       about2: 'Atuo com ferramentas de ponta desde o estágio inicial em ingestão, tratamento e estruturação de dados, até o desenvolvimento de indicadores e métricas; se posicionando como a interface entre as áreas de negócio a fim de transformar dados e suas regras de negócio em informação confiável para a gestão.',
       f1t: 'Atuação atual', f1d: 'Liderança técnica de dados',
@@ -194,9 +247,16 @@ nav a{border-left:0;padding-left:0;margin-left:0}
     en: {
       docTitle: 'Pedro França Anacleto · Data Portfolio Showcase',
       metaDesc: 'Pedro França Anacleto: Data Technical Lead | Data Generalist',
-      title: 'Data Technical Lead<br>Data Generalist<br>São Paulo, Brazil',
+      title: 'Data Technical Lead<br>Data Generalist<br>AI Engineer<br>Statistician',
       langLabel: 'Language', navLabel: 'Sections',
-      navAbout: 'About', navSkills: 'Skills', navProjects: 'Projects', navEdu: 'Education',
+      navAbout: 'About', navSkills: 'Skills', navProjects: 'Projects', navCerts: 'Certifications', navEdu: 'Education',
+      certNote: 'Credentials issued by the technology vendors themselves, all publicly verifiable.',
+      tier1: 'Professional certifications',
+      tier1Note: 'Earned through an assessment with a minimum passing score, issued by the platform vendor or by a standardized testing body.',
+      tier2: 'Courses and learning paths',
+      tier2Note: 'Certificates of completion that attest to applied knowledge of tools and domain fundamentals.',
+      certCrit: 'Classification criteria: official technology issuer, mandatory assessment with a passing score, and a credential verifiable through a unique ID.',
+      verify: 'Verify credential', verifyAria: 'Verify credential: ', issued: 'Issued', items1: 'credentials', items2: 'certificates',
       about1: 'Data professional with over five years of experience in Business Intelligence, data engineering and data architecture, with a degree in Statistics.',
       about2: 'I work with industry-leading tools across the whole data lifecycle, from ingestion, cleansing and structuring to the development of indicators and metrics, acting as the bridge to business teams to turn data and its business rules into reliable information for management.',
       f1t: 'Current role', f1d: 'Data technical leadership',
@@ -290,6 +350,23 @@ nav a{border-left:0;padding-left:0;margin-left:0}
     {pt:['Licenciatura em Filosofia','UNICID · 2024–2027, em andamento'], en:['Bachelor of Arts in Philosophy','UNICID · 2024–2027, in progress']}
   ];
 
+  /* Certificações: tier 1 = certificações profissionais; tier 2 = cursos e trilhas */
+  const sj = id => 'https://verify.skilljar.com/c/' + id;
+  const certs = [
+    {mono:'DK', issuer:'Dataiku', by:{pt:'Dataiku Academy', en:'Dataiku Academy'}, title:'Dataiku Core Designer Certificate', date:'2025-04-14', url:sj('tjib7nycvhsp'), tags:['Dataiku DSS', {pt:'Preparação de dados', en:'Data preparation'}]},
+    {mono:'DK', issuer:'Dataiku', by:{pt:'Dataiku Academy', en:'Dataiku Academy'}, title:'Dataiku Advanced Designer Certificate', date:'2025-04-16', url:sj('5ux5enoe9ruu'), tags:['Dataiku DSS', {pt:'Pipelines e automação', en:'Pipelines and automation'}]},
+    {mono:'DK', issuer:'Dataiku', by:{pt:'Dataiku Academy', en:'Dataiku Academy'}, title:'Dataiku Developer Certificate', date:'2025-04-16', url:sj('w8ifq84ypjdi'), tags:['Dataiku DSS', 'Python', 'API']},
+    {mono:'EF', issuer:'EF SET', by:{pt:'EF Education First', en:'EF Education First'}, title:'EF SET English Certificate', date:'2026-12-16', url:'https://cert.efset.org/rmPdYr', lvl:'C1 Advanced · 68/100', tags:[{pt:'Inglês · QECR', en:'English · CEFR'}]}
+  ];
+  const courses = [
+    {title:'Cognite Data Fusion Fundamentals', by:'Cognite Academy', date:'2025-04-17', url:sj('byfd9mu8wdnn')},
+    {title:'Cognite InField Practitioner', by:'Cognite Academy', date:'2025-04-17', url:sj('iam49s6hahdk')},
+    {title:'Data Engineer Basics – Integrate', by:'Cognite Academy', date:'2025-04-17', url:sj('xsw7yyoo9dsw')},
+    {title:'Data Scientist Basics', by:'Cognite Academy', date:'2025-04-17', url:sj('famwdcvb597s')},
+    {title:'Industrial Data Fundamentals Learning Path', by:'Industrial Digital Academy · Cognite', date:'2025-03-14', url:sj('kskgoxc6c9n3')}
+  ];
+  const fmtDate = (d, L) => new Date(d + 'T12:00:00').toLocaleDateString(L === 'pt' ? 'pt-BR' : 'en-US', {month:'short', year:'numeric'});
+
   /* Projetos: adicione um objeto por projeto, com textos nos dois idiomas. Exemplo:
      {year:'2027', stack:'Power BI, Fabric', repo:'https://github.com/...', page:'projetos/nome.html',
       pt:{title:'Nome do projeto', summary:'Uma ou duas frases sobre o problema e o resultado.'},
@@ -315,6 +392,18 @@ nav a{border-left:0;padding-left:0;margin-left:0}
           <div><h4>${esc(s.t[L])}</h4><ul class="items">${s.i.map(x => { const k = tr(x, 'pt'), tip = (tips[k] && tips[k][L]) || T.tipEmpty, id = 'tip-' + (n++); return `<li tabindex="0" aria-describedby="${id}">${esc(tr(x, L))}<span class="tip" role="tooltip" id="${id}">${esc(tip)}</span></li>`; }).join('')}</ul></div>`).join('')}
         </div>
       </div>`).join('');
+
+    document.getElementById('c1').textContent = certs.length + ' ' + T.items1;
+    document.getElementById('c2').textContent = courses.length + ' ' + T.items2;
+    document.getElementById('certs').innerHTML = certs.map(c => `
+      <li class="cred">
+        <div class="top"><span class="mono" aria-hidden="true">${esc(c.mono)}</span><span class="issuer"><b>${esc(c.issuer)}</b>${esc(tr(c.by, L))}</span></div>
+        <h4>${esc(c.title)}</h4>
+        <div class="badges">${c.lvl ? `<span class="badge lvl">${esc(c.lvl)}</span>` : ''}${c.tags.map(t => `<span class="badge">${esc(tr(t, L))}</span>`).join('')}</div>
+        <div class="foot"><time datetime="${c.date}">${fmtDate(c.date, L)}</time><a class="verify" href="${esc(c.url)}" target="_blank" rel="noopener" aria-label="${esc(T.verifyAria + c.title)}">${T.verify}</a></div>
+      </li>`).join('');
+    document.getElementById('courses').innerHTML = courses.map(c => `
+      <li><div><strong>${esc(c.title)}</strong><span class="by">${esc(c.by)}</span></div><time datetime="${c.date}">${fmtDate(c.date, L)}</time><a class="verify" href="${esc(c.url)}" target="_blank" rel="noopener" aria-label="${esc(T.verifyAria + c.title)}">${T.verify}</a></li>`).join('');
 
     document.getElementById('edu').innerHTML = edu.map(e => `<div><strong>${esc(e[L][0])}</strong><span>${esc(e[L][1])}</span></div>`).join('');
 
