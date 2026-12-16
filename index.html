@@ -51,10 +51,6 @@ h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:8px}
 .note{color:var(--soft);max-width:64ch}
 .about{font-size:18px;max-width:64ch;line-height:1.65}
 .about+.about{margin-top:14px;font-size:16.5px;color:var(--soft)}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 0;border-top:1px solid var(--line)}
-.facts div{padding:16px 16px 0 0}
-.facts dt{font-size:13.5px;color:var(--soft)}
-.facts dd{margin:2px 0 0;font-weight:600}
 
 /* competências */
 .onto{margin-top:28px;display:grid;gap:28px}
@@ -121,7 +117,6 @@ aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--l
 nav ul{display:flex;flex-wrap:wrap;gap:4px 18px}
 nav a{border-left:0;padding-left:0;margin-left:0}
 .contact{margin-top:0}
-.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:640px){
 .courses li{grid-template-columns:minmax(0,1fr) auto}
@@ -170,12 +165,6 @@ nav a{border-left:0;padding-left:0;margin-left:0}
   <h2 data-t="navAbout">Sobre</h2>
   <p class="about" data-t="about1">Profissional de dados com mais de cinco anos de experiência em Business Intelligence, engenharia e arquitetura de dados, com formação em Estatística.</p>
   <p class="about" data-t="about2">Atuo com ferramentas de ponta desde o estágio inicial em ingestão, tratamento e estruturação de dados, até o desenvolvimento de indicadores e métricas; se posicionando como a interface entre as áreas de negócio a fim de transformar dados e suas regras de negócio em informação confiável para a gestão.</p>
-  <dl class="facts">
-    <div><dt data-t="f1t">Atuação atual</dt><dd data-t="f1d">Liderança técnica de dados</dd></div>
-    <div><dt data-t="f2t">Formação</dt><dd data-t="f2d">Estatística</dd></div>
-    <div><dt data-t="f3t">Especialização</dt><dd data-t="f3d">Arquitetura de Dados</dd></div>
-    <div><dt data-t="f4t">Idiomas</dt><dd data-t="f4d">Português nativo; Inglês fluente</dd></div>
-  </dl>
 </section>
 
 <section id="competencias">
@@ -234,10 +223,6 @@ nav a{border-left:0;padding-left:0;margin-left:0}
       verify: 'Verificar credencial', verifyAria: 'Verificar credencial: ', issued: 'Emitido em', items1: 'credenciais', items2: 'certificados',
       about1: 'Profissional de dados com mais de cinco anos de experiência em Business Intelligence, engenharia e arquitetura de dados, com formação em Estatística.',
       about2: 'Atuo com ferramentas de ponta desde o estágio inicial em ingestão, tratamento e estruturação de dados, até o desenvolvimento de indicadores e métricas; se posicionando como a interface entre as áreas de negócio a fim de transformar dados e suas regras de negócio em informação confiável para a gestão.',
-      f1t: 'Atuação atual', f1d: 'Liderança técnica de dados',
-      f2t: 'Formação', f2d: 'Estatística',
-      f3t: 'Especialização', f3d: 'Arquitetura de Dados',
-      f4t: 'Idiomas', f4d: 'Português nativo; Inglês fluente',
       skillsNote: 'Organizadas do geral ao específico: cada categoria se divide em subcategorias, e cada uma reúne as ferramentas, linguagens ou práticas que pertencem a ela.',
       projNote: 'Estudos de caso com código, modelo de dados e decisões técnicas publicados no GitHub.',
       empty: 'Os primeiros estudos de caso serão publicados aqui.',
@@ -259,10 +244,6 @@ nav a{border-left:0;padding-left:0;margin-left:0}
       verify: 'Verify credential', verifyAria: 'Verify credential: ', issued: 'Issued', items1: 'credentials', items2: 'certificates',
       about1: 'Data professional with over five years of experience in Business Intelligence, data engineering and data architecture, with a degree in Statistics.',
       about2: 'I work with industry-leading tools across the whole data lifecycle, from ingestion, cleansing and structuring to the development of indicators and metrics, acting as the bridge to business teams to turn data and its business rules into reliable information for management.',
-      f1t: 'Current role', f1d: 'Data technical leadership',
-      f2t: 'Education', f2d: 'Statistics',
-      f3t: 'Specialization', f3d: 'Data Architecture',
-      f4t: 'Languages', f4d: 'Portuguese, English',
       skillsNote: 'Organized from general to specific: each category splits into subcategories, and each subcategory groups the tools, languages or practices that belong to it.',
       projNote: 'Case studies with code, data model and technical decisions published on GitHub.',
       empty: 'The first case studies will be published here.',
