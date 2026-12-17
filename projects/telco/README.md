@@ -61,7 +61,7 @@ The report is published in English and Brazilian Portuguese. Power BI's Publish 
 
 - **Field names:** the model has a `pt-BR` culture that translates table, column and measure names, descriptions and display folders. Signed-in users of the Power BI service whose language is Portuguese see these names in the field list and in Copilot.
 - **Category values:** six columns (contract, payment method, offer, internet type, churn category and churn reason) have a `(pt-BR)` twin in the `pt-BR` display folder, calculated from the English value.
-- **Report text:** `node tools/build_ptbr_report.js` copies the English report into `churn_report_pt-BR.Report`, translates page names, titles, subtitles, textboxes and alt text from [`tools/report-text.pt-BR.json`](tools/report-text.pt-BR.json), binds the visuals to the `(pt-BR)` columns and renames every field for the visual. It stops if any text has no translation. Run it after every change to the English report; `--check` reports whether the pt-BR report is current.
+- **Report text:** `node tools/build_ptbr_report.js` copies the English report into `churn_report_pt-BR.Report`, translates page names, titles, subtitles, textboxes and alt text from [`tools/report-text.pt-BR.json`](tools/report-text.pt-BR.json), binds the visuals to the `(pt-BR)` columns and renames every field for the visual. It stops if any text has no translation. Run it after every change to the English report; `--check` reports whether the pt-BR report is current, and `--publish-copy` writes a copy bound live to the published model, outside the repository, to publish the pt-BR report without a second model.
 
 The terms churn, MRR and CLTV stay in English in both reports, as Brazilian data teams use them.
 

@@ -14,6 +14,11 @@
 // Usage:
 //   node tools/build_ptbr_report.js          write churn_report_pt-BR.Report
 //   node tools/build_ptbr_report.js --check  exit 1 if the pt-BR report is out of date
+//   node tools/build_ptbr_report.js --publish-copy <folder outside the repo> \
+//        --workspace "<workspace name>" --model-id <semantic model GUID> [--model-name churn_report]
+//     write a copy bound live to the published semantic model. Open its .pbip in Power BI
+//     Desktop and publish it to the same workspace: only the report is uploaded, on the
+//     existing model. The copy holds workspace identifiers, so it must stay out of Git.
 //
 // Rerun after every change to the English report. Edit the pt-BR text in the JSON file,
 // not in Power BI Desktop: the next build overwrites the pt-BR definition folder.
@@ -210,6 +215,47 @@ const pbipPath = path.join(ROOT, `${DST_NAME}.pbip`);
 const pbip = JSON.parse(fs.readFileSync(path.join(ROOT, 'churn_report.pbip'), 'utf8'));
 pbip.artifacts = [{ report: { path: `${DST_NAME}.Report` } }];
 const pbipText = JSON.stringify(pbip, null, 2) + '\n';
+
+const argValue = name => {
+  const i = process.argv.indexOf(name);
+  return i > 0 && i + 1 < process.argv.length ? process.argv[i + 1] : null;
+};
+
+if (process.argv.includes('--publish-copy')) {
+  const outDir = argValue('--publish-copy');
+  const workspace = argValue('--workspace');
+  const modelId = argValue('--model-id');
+  const modelName = argValue('--model-name') || 'churn_report';
+  if (!outDir || !workspace || !/^[0-9a-f-]{36}$/i.test(modelId || '')) {
+    console.error('Usage: --publish-copy <folder> --workspace "<workspace name>" --model-id <semantic model GUID> [--model-name churn_report]');
+    process.exit(1);
+  }
+  const target = path.resolve(outDir);
+  let repo = ROOT;
+  while (!fs.existsSync(path.join(repo, '.git')) && path.dirname(repo) !== repo) repo = path.dirname(repo);
+  if (fs.existsSync(path.join(repo, '.git')) && !path.relative(repo, target).startsWith('..')) {
+    console.error(`Refusing to write inside the Git repository (${repo}): the copy holds workspace identifiers.`);
+    process.exit(1);
+  }
+  const pbirPath = 'definition.pbir';
+  const pbir = JSON.parse(files.get(pbirPath));
+  pbir.datasetReference = {
+    byConnection: {
+      connectionString: `Data Source=powerbi://api.powerbi.com/v1.0/myorg/${workspace};Initial Catalog=${modelName};Integrated Security=ClaimsToken;semanticModelId=${modelId}`
+    }
+  };
+  files.set(pbirPath, JSON.stringify(pbir, null, 2));
+  const reportDir = path.join(target, `${DST_NAME}.Report`);
+  fs.rmSync(path.join(reportDir, 'definition'), { recursive: true, force: true });
+  for (const [rel, text] of files) {
+    const p = path.join(reportDir, rel);
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    fs.writeFileSync(p, text, 'utf8');
+  }
+  fs.writeFileSync(path.join(target, `${DST_NAME}.pbip`), pbipText, 'utf8');
+  console.log(`Wrote a live-connected copy to ${target}. Open ${DST_NAME}.pbip in Power BI Desktop and publish it to "${workspace}".`);
+  process.exit(0);
+}
 
 if (process.argv.includes('--check')) {
   const stale = [];

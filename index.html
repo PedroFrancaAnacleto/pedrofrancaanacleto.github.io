@@ -146,6 +146,15 @@ h2{font-size:var(--t-h2);letter-spacing:-.006em}
 .project .links a:hover{text-decoration-color:var(--acc)}
 .project .links time{color:var(--soft);font-weight:400;font-size:var(--t-meta)}
 .project.solo{grid-template-columns:minmax(0,1fr)}
+/* relatório publicado: carrega só quando o visitante pede, no idioma da página */
+.project .links .report-toggle{all:unset;cursor:pointer;color:var(--acc);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 40%,transparent);text-underline-offset:4px}
+.project .links .report-toggle:hover{text-decoration-color:var(--acc)}
+.project .links .report-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.report{grid-column:1/-1;container-type:inline-size}
+.report iframe{display:block;width:100%;height:calc(56.25cqi + 56px);border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.report a{display:inline-block;margin-top:10px;font:500 var(--t-meta) var(--sans)}
+.report a::after{content:" ↗"}
+.report.opening{animation:sec-open 260ms cubic-bezier(.16,1,.3,1)}
 .result{align-self:start;background:var(--gold-bg);border-radius:8px;padding:16px 18px 18px}
 .result strong{display:block;font:600 clamp(34px,3.4vw,42px)/1.05 var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums}
 .result p{margin-top:8px;font:var(--t-meta)/1.5 var(--sans);color:var(--gold-ink)}
@@ -205,7 +214,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
 .project{padding:22px 20px}
 .edu span{text-align:left}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chev,.items li,.tip,.cred,.tree path,.tree .dot,.species>div{transition:none}.sec-body.opening{animation:tree-fade 160ms ease-out}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chev,.items li,.tip,.cred,.tree path,.tree .dot,.species>div{transition:none}.sec-body.opening,.report.opening{animation:tree-fade 160ms ease-out}}
 </style>
 </head>
 <body>
@@ -322,6 +331,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
       projNote: 'Estudos de caso com código, modelo de dados e decisões técnicas publicados no GitHub.',
       empty: 'Os primeiros estudos de caso serão publicados aqui.',
       caseStudy: 'Estudo de caso', repo: 'Repositório',
+      reportOpen: 'Ver relatório interativo', reportHide: 'Fechar relatório', reportNew: 'Abrir em nova aba', reportTitle: 'Relatório interativo no Power BI',
       role: 'Liderança técnica de dados, generalista de dados, engenheiro de IA e estatístico',
       lead: 'Elaboro soluções de dados ponta a ponta para transformar dados brutos em decisões informadas.',
       treeCap: 'Competências por categoria: cada ponto é uma ferramenta, linguagem ou prática. Selecione um ramo para ver os detalhes.',
@@ -345,6 +355,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
       projNote: 'Case studies with code, data model and technical decisions published on GitHub.',
       empty: 'The first case studies will be published here.',
       caseStudy: 'Case study', repo: 'Repository',
+      reportOpen: 'View interactive report', reportHide: 'Close report', reportNew: 'Open in a new tab', reportTitle: 'Interactive report in Power BI',
       role: 'Data technical lead, data generalist, AI engineer and statistician',
       lead: 'I craft end-to-end data solutions to turn raw data into informed decisions.',
       treeCap: 'Skills by category: each dot is a tool, language or practice. Select a branch to see the details.',
@@ -452,9 +463,12 @@ section>.sec-h,section>.sec-body{grid-column:1}
      {year:'2027', stack:'Power BI, Fabric', repo:'https://github.com/...', page:'projetos/nome.html',
       pt:{title:'Nome do projeto', summary:'Uma ou duas frases sobre o problema e a solução.', fig:'Resultado-chave', figNote:'O que o número significa.'},
       en:{title:'Project name', summary:'One or two sentences on the problem and the solution.', fig:'Key result', figNote:'What the number means.'}}
-     fig e figNote são opcionais: sem eles o cartão ocupa a largura toda. */
+     fig e figNote são opcionais: sem eles o cartão ocupa a largura toda.
+     report (opcional) leva os links do Publish to web do Power BI, um por idioma: report:{pt:'https://app.powerbi.com/view?r=...', en:'...'} */
   const projects = [
     {year:'2026', stack:'Microsoft Fabric, PySpark, Delta Lake, Power BI, DAX', page:'https://github.com/pedrofrancaanacleto/pedrofrancaanacleto.github.io/tree/main/projects/telco',
+     report:{pt:'https://app.powerbi.com/view?r=eyJrIjoiOWEwMDQ2NDQtNTUzNy00MjI1LWIwM2EtMmVkYTAwNzZmOTExIiwidCI6ImE1N2JhMzZjLTEyYjMtNGZiZS1iZDE3LWYwOGJkMWEyOThhNSJ9',
+             en:'https://app.powerbi.com/view?r=eyJrIjoiNDA3YmQ4YjYtOTc1OS00NmIwLWEwMDEtZThlZGMyMzk5OWJlIiwidCI6ImE1N2JhMzZjLTEyYjMtNGZiZS1iZDE3LWYwOGJkMWEyOThhNSJ9'},
      pt:{title:'Churn de clientes em telecom', summary:'Pipeline no Microsoft Fabric em arquitetura medalhão, modelo estrela com 18 medidas DAX documentadas e um relatório executivo em Power BI sobre quem saiu, por quê e quem reter primeiro.',
          fig:'1\u00a0em\u00a04', figNote:'clientes saíram no trimestre; 1.385 em risco concentram US$\u00a084\u00a0mil de receita mensal'},
      en:{title:'Telco customer churn', summary:'Microsoft Fabric pipeline into a medallion lakehouse, a star schema with 18 documented DAX measures and an executive Power BI report on who left, why, and who to retain first.',
@@ -538,18 +552,44 @@ section>.sec-h,section>.sec-body{grid-column:1}
     document.getElementById('edu').innerHTML = edu.map(e => `<div><strong>${esc(e[L][0])}</strong><span>${esc(e[L][1])}</span></div>`).join('');
 
     document.getElementById('projects').innerHTML = projects.length
-      ? `<div class="projects">${projects.map(p => { const x = p[L] || p.pt; return `
+      ? `<div class="projects">${projects.map((p, i) => { const x = p[L] || p.pt; return `
           <article class="project${x.fig ? '' : ' solo'}">
             <div>
               <h3>${esc(x.title)}</h3>
               <p class="summary">${esc(x.summary || '')}</p>
               ${p.stack ? `<p class="stack">${esc(p.stack)}</p>` : ''}
-              <div class="links">${p.page ? `<a href="${esc(p.page)}">${T.caseStudy}</a>` : ''}${p.repo ? `<a href="${esc(p.repo)}">${T.repo}</a>` : ''}${p.year ? `<time datetime="${esc(p.year)}">${esc(p.year)}</time>` : ''}</div>
+              <div class="links">${p.page ? `<a href="${esc(p.page)}">${T.caseStudy}</a>` : ''}${p.report ? `<button type="button" class="report-toggle" data-report="${i}" aria-expanded="${openReports.has(i)}" aria-controls="report-${i}">${openReports.has(i) ? T.reportHide : T.reportOpen}</button>` : ''}${p.repo ? `<a href="${esc(p.repo)}">${T.repo}</a>` : ''}${p.year ? `<time datetime="${esc(p.year)}">${esc(p.year)}</time>` : ''}</div>
             </div>
             ${x.fig ? `<div class="result"><strong>${esc(x.fig)}</strong><p>${esc(x.figNote || '')}</p></div>` : ''}
+            ${p.report && openReports.has(i) ? reportPanel(i, L) : ''}
           </article>`; }).join('')}</div>`
       : `<div class="empty">${T.empty}</div>`;
   }
+
+  /* Relatório do Power BI no cartão do projeto: só carrega quando o visitante pede (nada da Microsoft
+     carrega antes) e segue o idioma da página; a troca de idioma recria o cartão com o link do outro idioma */
+  const openReports = new Set();
+  function reportPanel(i, L) {
+    const p = projects[i], T = ui[L], url = p.report[L] || p.report.pt, title = (p[L] || p.pt).title;
+    return `<div class="report" id="report-${i}"><iframe src="${esc(url)}" title="${esc(T.reportTitle + ': ' + title)}" allowfullscreen></iframe><a href="${esc(url)}" target="_blank" rel="noopener">${T.reportNew}</a></div>`;
+  }
+  document.getElementById('projects').addEventListener('click', e => {
+    const btn = e.target.closest('.report-toggle');
+    if (!btn) return;
+    const i = Number(btn.dataset.report), open = btn.getAttribute('aria-expanded') !== 'true';
+    if (open) {
+      openReports.add(i);
+      btn.closest('.project').insertAdjacentHTML('beforeend', reportPanel(i, lang));
+      const panel = document.getElementById('report-' + i);
+      panel.classList.add('opening');
+      panel.addEventListener('animationend', () => panel.classList.remove('opening'), {once: true});
+    } else {
+      openReports.delete(i);
+      document.getElementById('report-' + i).remove();
+    }
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? ui[lang].reportHide : ui[lang].reportOpen;
+  });
 
   /* Tooltip que passaria da borda direita da tela abre alinhada pela direita do item */
   const placeTip = e => {
