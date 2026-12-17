@@ -1,0 +1,882 @@
+table fact_customer
+	lineageTag: 12bbb395-1152-4c9a-bdd7-5638cf49ccce
+
+	/// Number of customers in the selection; the base count every churn and risk ratio divides by. Count; neutral.
+	/// Formula: rows of fact_customer (one row per customer, Q3 snapshot).
+	/// Use Active Customers for the customers who stayed or joined.
+	measure Customers = COUNTROWS ( 'fact_customer' )
+		formatString: #,0
+		displayFolder: Customer Base
+		lineageTag: 49addff1-263d-4231-a25b-0e10570eaaf8
+
+		annotation KPI_Id = TELCO-CB-01
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = Customer Base
+
+		annotation KPI_Class = Base
+
+		annotation KPI_Tier = Primary
+
+		annotation KPI_Unit = customers
+
+		annotation KPI_Polarity = Neutral
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Synonyms = customer count; subscribers
+
+		annotation KPI_Status = Approved
+
+	/// Customers who left during the quarter (status Churned). Count; higher is worse.
+	/// Formula: Customers where Churn = 1.
+	/// Numerator of Churn Rate; Churn Category and Churn Reason are filled only for these customers.
+	measure 'Churned Customers' =
+			CALCULATE (
+			    [Customers],
+			    KEEPFILTERS ( 'fact_customer'[Churn] = 1 ) // Churn = 1 only when Customer Status = Churned (checked in nb_silver_telco)
+			)
+		formatString: #,0
+		displayFolder: Churn
+		lineageTag: 9a901795-14cc-4189-a224-3952962a5733
+
+		annotation KPI_Id = TELCO-CH-01
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = Churn
+
+		annotation KPI_Class = Filtered
+
+		annotation KPI_Tier = Supporting
+
+		annotation KPI_Unit = customers
+
+		annotation KPI_Polarity = Higher is worse
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Relations = base:Customers
+
+		annotation KPI_Synonyms = lost customers; churners
+
+		annotation KPI_Status = Approved
+
+	/// Customers who did not churn in the quarter (status Stayed or Joined). Count; higher is better.
+	/// Formula: Customers where Churn = 0.
+	/// Complement of Churned Customers; denominator of At-Risk Share.
+	measure 'Active Customers' =
+			CALCULATE (
+			    [Customers],
+			    KEEPFILTERS ( 'fact_customer'[Churn] = 0 ) // status Stayed or Joined
+			)
+		formatString: #,0
+		displayFolder: Customer Base
+		lineageTag: 97d0ce61-00dc-422f-a516-a77a3b2d8050
+
+		annotation KPI_Id = TELCO-CB-02
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = Customer Base
+
+		annotation KPI_Class = Filtered
+
+		annotation KPI_Tier = Supporting
+
+		annotation KPI_Unit = customers
+
+		annotation KPI_Polarity = Higher is better
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Relations = base:Customers
+
+		annotation KPI_Synonyms = retained customers; remaining customers
+
+		annotation KPI_Status = Approved
+
+	/// Share of the customers in the selection who churned in the quarter. Percent; higher is worse.
+	/// Formula: Churned Customers / Customers.
+	/// Use Company Churn Rate for the fixed all-customer benchmark.
+	measure 'Churn Rate' = DIVIDE ( [Churned Customers], [Customers] )
+		formatString: #,0.0%
+		displayFolder: Churn
+		lineageTag: 4bd63274-7c94-40a4-bd5e-760abf6d1a8b
+
+		annotation KPI_Id = TELCO-CH-02
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = Churn
+
+		annotation KPI_Class = Ratio
+
+		annotation KPI_Tier = Primary
+
+		annotation KPI_Unit = %
+
+		annotation KPI_Polarity = Higher is worse
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Relations = numerator:Churned Customers; denominator:Customers
+
+		annotation KPI_Synonyms = attrition rate; customer churn %
+
+		annotation KPI_Status = Approved
+
+	/// Churn rate of all customers, ignoring every filter and slicer: the fixed benchmark for comparisons. Percent; higher is worse.
+	/// Formula: Churn Rate with all filters removed.
+	/// Compare with Churn Rate, which follows the selection.
+	measure 'Company Churn Rate' =
+			CALCULATE (
+			    [Churn Rate],
+			    REMOVEFILTERS ()
+			)
+		formatString: #,0.0%
+		displayFolder: Churn
+		lineageTag: b0b02aed-9804-4ebf-b729-e78ab80ddb3a
+
+		annotation KPI_Id = TELCO-CH-03
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = Churn
+
+		annotation KPI_Class = Benchmark
+
+		annotation KPI_Tier = Supporting
+
+		annotation KPI_Unit = %
+
+		annotation KPI_Polarity = Higher is worse
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Ignores all filters
+
+		annotation KPI_Relations = unfiltered:Churn Rate
+
+		annotation KPI_Synonyms = overall churn rate; average churn rate
+
+		annotation KPI_Status = Approved
+
+	/// Difference between the selection's churn rate and the company churn rate, in percentage points. Points; higher is worse.
+	/// Formula: (Churn Rate - Company Churn Rate) x 100; blank when Churn Rate is blank.
+	/// Positive values churn more than the company average.
+	measure 'Churn Rate Gap (pp)' =
+			VAR _ChurnRate = [Churn Rate]
+			VAR _Benchmark = [Company Churn Rate]
+			VAR _Result =
+			    IF (
+			        NOT ISBLANK ( _ChurnRate ),
+			        ( _ChurnRate - _Benchmark ) * 100
+			    )
+			RETURN
+			    _Result
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Churn
+		lineageTag: dcb7f958-9924-4684-9dc2-7527c7d61c75
+
+		annotation KPI_Id = TELCO-CH-04
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = Churn
+
+		annotation KPI_Class = Variance
+
+		annotation KPI_Tier = Supporting
+
+		annotation KPI_Unit = percentage points
+
+		annotation KPI_Polarity = Higher is worse
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Relations = value:Churn Rate; benchmark:Company Churn Rate
+
+		annotation KPI_Synonyms = churn gap; churn variance vs average
+
+		annotation KPI_Status = Approved
+
+	/// Monthly recurring revenue: the monthly charge of the customers in the selection. USD per month; higher is better.
+	/// Formula: sum of Monthly Charge.
+	/// Use MRR Lost or At-Risk MRR for the churned or at-risk part of it.
+	measure MRR = SUM ( 'fact_customer'[Monthly Charge] )
+		formatString: \$#,0
+		displayFolder: Revenue
+		lineageTag: 8d33fad9-a1ae-46af-9945-b33d82d8aa94
+
+		annotation KPI_Id = TELCO-RV-01
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = Revenue
+
+		annotation KPI_Class = Base
+
+		annotation KPI_Tier = Supporting
+
+		annotation KPI_Unit = USD per month
+
+		annotation KPI_Polarity = Higher is better
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Synonyms = monthly recurring revenue; monthly revenue
+
+		annotation KPI_Acronyms = MRR
+
+		annotation KPI_Status = Approved
+
+	/// Monthly recurring revenue of the customers who churned in the quarter. USD per month; higher is worse.
+	/// Formula: MRR where Churn = 1.
+	/// Share of total MRR: MRR Lost %.
+	measure 'MRR Lost' =
+			CALCULATE (
+			    [MRR],
+			    KEEPFILTERS ( 'fact_customer'[Churn] = 1 )
+			)
+		formatString: \$#,0
+		displayFolder: Revenue
+		lineageTag: 61582f36-0c1e-43d1-a1f2-c7759a7a77d0
+
+		annotation KPI_Id = TELCO-RV-02
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = Revenue
+
+		annotation KPI_Class = Filtered
+
+		annotation KPI_Tier = Primary
+
+		annotation KPI_Unit = USD per month
+
+		annotation KPI_Polarity = Higher is worse
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Relations = base:MRR
+
+		annotation KPI_Synonyms = lost revenue; churned MRR
+
+		annotation KPI_Acronyms = MRR
+
+		annotation KPI_Status = Approved
+
+	/// Share of monthly recurring revenue that belonged to churned customers. Percent; higher is worse.
+	/// Formula: MRR Lost / MRR.
+	/// Revenue view of Churn Rate: above Churn Rate when churners paid more than average.
+	measure 'MRR Lost %' = DIVIDE ( [MRR Lost], [MRR] )
+		formatString: #,0.0%
+		displayFolder: Revenue
+		lineageTag: 84912af8-1511-4284-bf64-00c810df4a6e
+
+		annotation KPI_Id = TELCO-RV-03
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = Revenue
+
+		annotation KPI_Class = Ratio
+
+		annotation KPI_Tier = Supporting
+
+		annotation KPI_Unit = %
+
+		annotation KPI_Polarity = Higher is worse
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Relations = numerator:MRR Lost; denominator:MRR
+
+		annotation KPI_Synonyms = revenue churn rate; MRR churn %
+
+		annotation KPI_Acronyms = MRR
+
+		annotation KPI_Status = Approved
+
+	/// Predicted lifetime value of the customers who churned in the quarter. USD; higher is worse.
+	/// Formula: Customer Lifetime Value where Churn = 1.
+	/// Per-customer view: Avg CLTV per Churned Customer.
+	measure 'CLTV Lost' =
+			CALCULATE (
+			    [Customer Lifetime Value],
+			    KEEPFILTERS ( 'fact_customer'[Churn] = 1 )
+			)
+		formatString: \$#,0
+		displayFolder: Lifetime Value
+		lineageTag: f7016285-09a7-4d5f-83cd-055adbbb107f
+
+		annotation KPI_Id = TELCO-LV-02
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = Lifetime Value
+
+		annotation KPI_Class = Filtered
+
+		annotation KPI_Tier = Primary
+
+		annotation KPI_Unit = USD
+
+		annotation KPI_Polarity = Higher is worse
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Relations = base:Customer Lifetime Value
+
+		annotation KPI_Synonyms = lost lifetime value; churned CLTV
+
+		annotation KPI_Acronyms = CLTV
+
+		annotation KPI_Status = Approved
+
+	/// Average predicted lifetime value of one churned customer. USD per customer; higher is worse.
+	/// Formula: CLTV Lost / Churned Customers.
+	/// Shows how valuable the customers who left were, independent of how many left.
+	measure 'Avg CLTV per Churned Customer' = DIVIDE ( [CLTV Lost], [Churned Customers] )
+		formatString: \$#,0
+		displayFolder: Lifetime Value
+		lineageTag: 1e496c8a-106f-4292-8c39-ce038efc8904
+
+		annotation KPI_Id = TELCO-LV-03
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = Lifetime Value
+
+		annotation KPI_Class = Ratio
+
+		annotation KPI_Tier = Supporting
+
+		annotation KPI_Unit = USD per customer
+
+		annotation KPI_Polarity = Higher is worse
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Relations = numerator:CLTV Lost; denominator:Churned Customers
+
+		annotation KPI_Synonyms = average lost lifetime value
+
+		annotation KPI_Acronyms = CLTV
+
+		annotation KPI_Status = Approved
+
+	/// Active customers whose Churn Score is at or above the at-risk threshold (65). Count; higher is worse.
+	/// Formula: Active Customers where Churn Score >= At-Risk Score Threshold.
+	/// The customers retention should contact; share of the active base: At-Risk Share.
+	measure 'At-Risk Customers' =
+			VAR _Threshold = [At-Risk Score Threshold]
+			VAR _Result =
+			    CALCULATE (
+			        [Active Customers],
+			        KEEPFILTERS ( 'fact_customer'[Churn Score] >= _Threshold )
+			    )
+			RETURN
+			    _Result
+		formatString: #,0
+		displayFolder: At Risk
+		lineageTag: 8808d197-a7f9-421d-9e1a-1a9126981b28
+
+		annotation KPI_Id = TELCO-AR-02
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = At Risk
+
+		annotation KPI_Class = Filtered
+
+		annotation KPI_Tier = Supporting
+
+		annotation KPI_Unit = customers
+
+		annotation KPI_Polarity = Higher is worse
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Relations = base:Active Customers; threshold:At-Risk Score Threshold
+
+		annotation KPI_Synonyms = customers at risk; likely churners
+
+		annotation KPI_Status = Approved
+
+	/// Monthly recurring revenue of at-risk customers: revenue that can still be saved. USD per month; higher is worse.
+	/// Formula: MRR of active customers with Churn Score >= At-Risk Score Threshold.
+	/// Compare with MRR Lost, the revenue already gone.
+	measure 'At-Risk MRR' =
+			VAR _Threshold = [At-Risk Score Threshold]
+			VAR _Result =
+			    CALCULATE (
+			        [MRR],
+			        KEEPFILTERS ( 'fact_customer'[Churn] = 0 ),
+			        KEEPFILTERS ( 'fact_customer'[Churn Score] >= _Threshold )
+			    )
+			RETURN
+			    _Result
+		formatString: \$#,0
+		displayFolder: At Risk
+		lineageTag: 48fd8397-b8ed-47d6-9533-8f8b556f9c11
+
+		annotation KPI_Id = TELCO-AR-03
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = At Risk
+
+		annotation KPI_Class = Filtered
+
+		annotation KPI_Tier = Primary
+
+		annotation KPI_Unit = USD per month
+
+		annotation KPI_Polarity = Higher is worse
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Relations = base:MRR; threshold:At-Risk Score Threshold
+
+		annotation KPI_Synonyms = recoverable MRR; revenue at risk
+
+		annotation KPI_Acronyms = MRR
+
+		annotation KPI_Status = Approved
+
+	/// Predicted lifetime value of at-risk customers. USD; higher is worse.
+	/// Formula: Customer Lifetime Value of active customers with Churn Score >= At-Risk Score Threshold.
+	/// Long-term view of At-Risk MRR.
+	measure 'At-Risk CLTV' =
+			VAR _Threshold = [At-Risk Score Threshold]
+			VAR _Result =
+			    CALCULATE (
+			        [Customer Lifetime Value],
+			        KEEPFILTERS ( 'fact_customer'[Churn] = 0 ),
+			        KEEPFILTERS ( 'fact_customer'[Churn Score] >= _Threshold )
+			    )
+			RETURN
+			    _Result
+		formatString: \$#,0
+		displayFolder: At Risk
+		lineageTag: d19cf414-731b-43ef-bbb3-95f4dc806362
+
+		annotation KPI_Id = TELCO-AR-04
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = At Risk
+
+		annotation KPI_Class = Filtered
+
+		annotation KPI_Tier = Supporting
+
+		annotation KPI_Unit = USD
+
+		annotation KPI_Polarity = Higher is worse
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Relations = base:Customer Lifetime Value; threshold:At-Risk Score Threshold
+
+		annotation KPI_Synonyms = lifetime value at risk
+
+		annotation KPI_Acronyms = CLTV
+
+		annotation KPI_Status = Approved
+
+	/// Share of active customers who are at risk of churning. Percent; higher is worse.
+	/// Formula: At-Risk Customers / Active Customers.
+	/// Use At-Risk Customers for the count.
+	measure 'At-Risk Share' = DIVIDE ( [At-Risk Customers], [Active Customers] )
+		formatString: #,0.0%
+		displayFolder: At Risk
+		lineageTag: 68ad7ec1-358c-4b8d-a7aa-210424f9b419
+
+		annotation KPI_Id = TELCO-AR-05
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = At Risk
+
+		annotation KPI_Class = Ratio
+
+		annotation KPI_Tier = Supporting
+
+		annotation KPI_Unit = %
+
+		annotation KPI_Polarity = Higher is worse
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Relations = numerator:At-Risk Customers; denominator:Active Customers
+
+		annotation KPI_Synonyms = at-risk rate; share at risk
+
+		annotation KPI_Status = Approved
+
+	/// Report helper: coral (#E4572E) when Churn Rate is above Company Churn Rate, grey (#BDBDBD) otherwise. Text color code; not a KPI.
+	/// Used for field-value conditional formatting on the churn charts.
+	measure 'Churn Highlight Color' =
+			VAR _ChurnRate = [Churn Rate]
+			VAR _Benchmark = [Company Churn Rate]
+			VAR _Result =
+			    IF ( _ChurnRate > _Benchmark, "#E4572E", "#BDBDBD" ) // coral above the company average, grey otherwise
+			RETURN
+			    _Result
+		isHidden
+		displayFolder: Helpers
+		lineageTag: 31745e76-7a16-4505-8d5b-ae66752cc707
+
+		annotation KPI_Id = TELCO-HP-01
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = Report Helper
+
+		annotation KPI_Class = Helper
+
+		annotation KPI_Tier = Technical
+
+		annotation KPI_Unit = hex color
+
+		annotation KPI_Polarity = Neutral
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Relations = value:Churn Rate; benchmark:Company Churn Rate
+
+		annotation KPI_Status = Approved
+
+	/// Predicted customer lifetime value (CLTV) of the customers in the selection, as provided by the source dataset. USD; higher is better.
+	/// Formula: sum of CLTV.
+	/// Base for CLTV Lost and At-Risk CLTV.
+	measure 'Customer Lifetime Value' = SUM ( 'fact_customer'[CLTV] )
+		formatString: \$#,0
+		displayFolder: Lifetime Value
+		lineageTag: f2b03b39-3677-4788-bda7-10b5d156e737
+
+		annotation KPI_Id = TELCO-LV-01
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = Lifetime Value
+
+		annotation KPI_Class = Base
+
+		annotation KPI_Tier = Supporting
+
+		annotation KPI_Unit = USD
+
+		annotation KPI_Polarity = Higher is better
+
+		annotation KPI_Grain = Customer
+
+		annotation KPI_FilterBehavior = Respects filters
+
+		annotation KPI_Synonyms = lifetime value; LTV
+
+		annotation KPI_Acronyms = CLTV
+
+		annotation KPI_Status = Draft
+
+	/// Churn Score at or above which an active customer counts as at risk. Score from 0 to 100; business parameter.
+	/// Value 65 = lowest Churn Score observed among churned customers; 70 and 80 were the reviewed alternatives.
+	/// Change it here to move every at-risk measure at once.
+	measure 'At-Risk Score Threshold' = 65 // lowest Churn Score observed among churned customers (approved definition)
+		formatString: 0
+		isHidden
+		displayFolder: At Risk
+		lineageTag: 17b6e0ee-ba23-469e-bbf2-6e3798b91c79
+
+		annotation KPI_Id = TELCO-AR-01
+
+		annotation KPI_Domain = Customer Retention
+
+		annotation KPI_Subject = At Risk
+
+		annotation KPI_Class = Parameter
+
+		annotation KPI_Tier = Technical
+
+		annotation KPI_Unit = score
+
+		annotation KPI_Polarity = Neutral
+
+		annotation KPI_Grain = Model
+
+		annotation KPI_FilterBehavior = Constant
+
+		annotation KPI_Status = Approved
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7deff2d8-6a2f-4056-9b1a-2cca4f31d4ff
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 397dac5b-c975-4d39-9ade-8b31a4f3de1f
+		summarizeBy: none
+		sourceColumn: location_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d8d3eaa-7085-4852-895c-56e3f4b52c45
+		summarizeBy: none
+		sourceColumn: contract_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column services_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 278823c7-12f0-4abe-8795-47246051e3cf
+		summarizeBy: none
+		sourceColumn: services_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column churn_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6f638560-5a14-4f1d-a4b6-40e7a30d44c5
+		summarizeBy: none
+		sourceColumn: churn_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tenure in Months'
+		dataType: int64
+		formatString: 0
+		lineageTag: 68956d0e-4705-4f8e-92c1-1fe63744ef84
+		summarizeBy: sum
+		sourceColumn: Tenure in Months
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly Charge'
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 411f4297-77fa-479d-9d40-60256487baf7
+		summarizeBy: sum
+		sourceColumn: Monthly Charge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Charges'
+		dataType: double
+		lineageTag: 275a58e2-773b-41ac-9892-d670ec1423ba
+		summarizeBy: sum
+		sourceColumn: Total Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Refunds'
+		dataType: double
+		lineageTag: b48dc54a-a6f1-4d81-897b-a5a7fb41f8eb
+		summarizeBy: sum
+		sourceColumn: Total Refunds
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Extra Data Charges'
+		dataType: double
+		lineageTag: 2f9e066e-1707-4723-883b-794c7f4b1c71
+		summarizeBy: sum
+		sourceColumn: Total Extra Data Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Long Distance Charges'
+		dataType: double
+		lineageTag: 3056a1f1-9553-4bdf-8bab-de3e1dc699af
+		summarizeBy: sum
+		sourceColumn: Total Long Distance Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Revenue'
+		dataType: double
+		lineageTag: bc49e283-a820-4cfd-a46a-ae55f2a34d74
+		summarizeBy: sum
+		sourceColumn: Total Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Avg Monthly Long Distance Charges'
+		dataType: double
+		lineageTag: a0200d01-287d-4248-9eb4-c7e7c3cd09a8
+		summarizeBy: sum
+		sourceColumn: Avg Monthly Long Distance Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Avg Monthly GB Download'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f0be79f-1b37-4e59-90bf-b21776b3436d
+		summarizeBy: sum
+		sourceColumn: Avg Monthly GB Download
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Satisfaction Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1691857b-cd5c-45b7-af07-26e45fe77731
+		summarizeBy: sum
+		sourceColumn: Satisfaction Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Churn Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ff9ba88-5972-44c5-b30c-1c4d6c5c4dfb
+		summarizeBy: sum
+		sourceColumn: Churn Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLTV
+		dataType: int64
+		formatString: \$#,0
+		lineageTag: 5f1ce949-cb3c-4fcb-8a78-dfcc665ef2be
+		summarizeBy: sum
+		sourceColumn: CLTV
+
+		annotation SummarizationSetBy = Automatic
+
+	column Churn
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e57185c-d3e7-4193-84c9-4b89ef631ef1
+		summarizeBy: sum
+		sourceColumn: Churn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: aea4fee3-f1df-4e37-b455-c1500e6f9482
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column split
+		dataType: string
+		isHidden
+		lineageTag: 80cad541-fb28-4576-84cf-010deeb96d57
+		summarizeBy: none
+		sourceColumn: split
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: e0024476-7f38-497d-828a-3bf78c79cd86
+		summarizeBy: none
+		sourceColumn: load_date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sort key for Tenure Band (1 = 0-6 m ... 5 = 49+ m).
+	column 'Tenure Band Order' =
+			VAR _t = 'fact_customer'[Tenure in Months]
+			RETURN
+			    SWITCH ( TRUE (), _t <= 6, 1, _t <= 12, 2, _t <= 24, 3, _t <= 48, 4, 5 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b2505ca-5077-4210-9e04-c88c4c1a54b3
+		summarizeBy: none
+
+	/// Customer tenure grouped into lifecycle bands (months). Used as the lifecycle axis because the data is a single snapshot.
+	column 'Tenure Band' =
+			SWITCH (
+			    'fact_customer'[Tenure Band Order],
+			    1, "0-6 m",
+			    2, "7-12 m",
+			    3, "13-24 m",
+			    4, "25-48 m",
+			    "49+ m"
+			)
+		dataType: string
+		lineageTag: e73f45cb-ad77-4ce8-887f-019dc181bfe4
+		summarizeBy: none
+		sortByColumn: 'Tenure Band Order'
+
+	partition fact_customer = m
+		mode: import
+		source =
+				let
+				  Source = fnGold("fact_customer")
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,136 @@
+table dim_services
+	lineageTag: c066313e-917d-4b31-a78c-bacc893729c4
+
+	column services_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0cd2b832-ef14-4d42-809c-876b91dd09a4
+		summarizeBy: none
+		sourceColumn: services_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phone Service'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a93da26-f7d3-4ed1-bb80-7877fd3e9d62
+		summarizeBy: none
+		sourceColumn: Phone Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Multiple Lines'
+		dataType: int64
+		formatString: 0
+		lineageTag: aeb85963-19d2-4e99-bf4c-8d7b4dcb8cb0
+		summarizeBy: none
+		sourceColumn: Multiple Lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Internet Service'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d2dfc6c-0474-419d-b2f7-7d4ad7409a12
+		summarizeBy: none
+		sourceColumn: Internet Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Internet Type'
+		dataType: string
+		lineageTag: b02fb812-2a91-4aa4-9ed5-589407e9f733
+		summarizeBy: none
+		sourceColumn: Internet Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Online Security'
+		dataType: int64
+		formatString: 0
+		lineageTag: b02561e7-bd40-4f7a-8f5f-dae4fca4de42
+		summarizeBy: none
+		sourceColumn: Online Security
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Online Backup'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d9b1f67-efd0-45aa-bb88-e0c3ffef3433
+		summarizeBy: none
+		sourceColumn: Online Backup
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Device Protection Plan'
+		dataType: int64
+		formatString: 0
+		lineageTag: ee2c931b-597b-47c6-8cda-097b63568276
+		summarizeBy: none
+		sourceColumn: Device Protection Plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Premium Tech Support'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8086eaec-c8c4-489f-a084-71c906d2db54
+		summarizeBy: none
+		sourceColumn: Premium Tech Support
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Streaming TV'
+		dataType: int64
+		formatString: 0
+		lineageTag: 84717eb3-fbc5-4999-a264-07239a2f8e48
+		summarizeBy: none
+		sourceColumn: Streaming TV
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Streaming Movies'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f90069e-eb13-4f95-bcc2-c6c23aab65b3
+		summarizeBy: none
+		sourceColumn: Streaming Movies
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Streaming Music'
+		dataType: int64
+		formatString: 0
+		lineageTag: 89d85f9a-c2c0-4d88-aa01-9da911524edd
+		summarizeBy: none
+		sourceColumn: Streaming Music
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unlimited Data'
+		dataType: int64
+		formatString: 0
+		lineageTag: 603e1782-01bd-4982-9973-701ef600620c
+		summarizeBy: none
+		sourceColumn: Unlimited Data
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Internet Type with blanks shown as "No Internet" (customers without internet service).
+	column 'Internet Type Label' = IF ( LEN ( 'dim_services'[Internet Type] ) = 0, "No Internet", 'dim_services'[Internet Type] )
+		dataType: string
+		lineageTag: 3a17a3e5-448d-4a98-86c7-549306445acc
+		summarizeBy: none
+
+	partition dim_services = m
+		mode: import
+		source =
+				let
+				  Source = fnGold("dim_services")
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

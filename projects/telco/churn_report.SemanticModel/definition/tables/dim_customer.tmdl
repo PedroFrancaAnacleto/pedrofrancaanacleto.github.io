@@ -1,0 +1,145 @@
+table dim_customer
+	lineageTag: 621339a9-5bfb-48ee-a5dc-0c85d39ec637
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 720de17e-c544-4a7f-8de4-153504d1f216
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 4a314e1f-c1d4-4e33-b4bb-157e5232367e
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 7e978d5b-7ac8-4648-8219-3c4836596684
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e92e037-1404-43f2-84c9-3944d993c36a
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Under 30'
+		dataType: int64
+		formatString: 0
+		lineageTag: 65d84330-689a-4962-bdfc-c898fbde922b
+		summarizeBy: sum
+		sourceColumn: Under 30
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Senior Citizen'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a127cd1-4003-4ae7-b791-f787e18cf493
+		summarizeBy: sum
+		sourceColumn: Senior Citizen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Married
+		dataType: int64
+		formatString: 0
+		lineageTag: 4860d5bb-f5d9-43e2-872c-cfe9131c6095
+		summarizeBy: sum
+		sourceColumn: Married
+
+		annotation SummarizationSetBy = Automatic
+
+	column Partner
+		dataType: int64
+		formatString: 0
+		lineageTag: ad059212-90a5-4a80-94a2-a5430d132c83
+		summarizeBy: sum
+		sourceColumn: Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dependents
+		dataType: int64
+		formatString: 0
+		lineageTag: ba4c3bca-eab6-4d44-adc1-7f97bfb38c57
+		summarizeBy: sum
+		sourceColumn: Dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Dependents'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fecf26b-10bc-4e1f-9e84-1ec8ea61bd79
+		summarizeBy: sum
+		sourceColumn: Number of Dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Referred a Friend'
+		dataType: int64
+		formatString: 0
+		lineageTag: d7e5d248-aa40-4f7d-aa5a-317a4f8679ba
+		summarizeBy: sum
+		sourceColumn: Referred a Friend
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Referrals'
+		dataType: int64
+		formatString: 0
+		lineageTag: a2a5f24d-a4d3-4863-9519-1fc9f5175128
+		summarizeBy: sum
+		sourceColumn: Number of Referrals
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sort key for Age Band (1 = 19-29 ... 4 = 60+).
+	column 'Age Band Order' =
+			VAR _a = 'dim_customer'[Age]
+			RETURN
+			    SWITCH ( TRUE (), _a < 30, 1, _a < 45, 2, _a < 60, 3, 4 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 918b7459-3f17-463a-90db-d0f7bd9144ad
+		summarizeBy: none
+
+	/// Customer age grouped into bands (years).
+	column 'Age Band' =
+			SWITCH (
+			    'dim_customer'[Age Band Order],
+			    1, "19-29",
+			    2, "30-44",
+			    3, "45-59",
+			    "60+"
+			)
+		dataType: string
+		lineageTag: 4c40ac3f-6e6e-4512-9b47-3f82b890c368
+		summarizeBy: none
+		sortByColumn: 'Age Band Order'
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				  Source = fnGold("dim_customer")
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

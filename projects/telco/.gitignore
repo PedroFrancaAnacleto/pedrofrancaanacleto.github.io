@@ -1,0 +1,13 @@
+# Power BI Desktop: per-user settings and the local data cache
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Binary copies of the report; the PBIP text files are the source of truth
+*.pbix
+*.pbit
+
+# Scratch scripts from Desktop's TMDL view
+**/TMDLScripts/
+
+# Agentic AI files: used for experimentation purposes while building the initial version of this project
+**/_brief

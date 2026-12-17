@@ -1,0 +1,98 @@
+"name","description","owners","experts","acronyms","resources","KPI Id","KPI Subject","KPI Class","KPI Tier","KPI Unit","KPI Polarity","KPI Grain","KPI Filter Behavior","KPI Status","DAX Formula","Built On","Synonyms"
+"At-Risk Score Threshold","Churn Score at or above which an active customer counts as at risk. Score from 0 to 100; business parameter.
+Value 65 = lowest Churn Score observed among churned customers; 70 and 80 were the reviewed alternatives.
+Change it here to move every at-risk measure at once.","","","","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-AR-01","At Risk","Parameter","Technical","score","Neutral","Model","Constant","Approved","65 // lowest Churn Score observed among churned customers (approved definition)","",""
+"At-Risk Customers","Active customers whose Churn Score is at or above the at-risk threshold (65). Count; higher is worse.
+Formula: Active Customers where Churn Score >= At-Risk Score Threshold.
+The customers retention should contact; share of the active base: At-Risk Share.","","","","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-AR-02","At Risk","Filtered","Supporting","customers","Higher is worse","Customer","Respects filters","Approved","VAR _Threshold = [At-Risk Score Threshold]
+VAR _Result =
+    CALCULATE (
+        [Active Customers],
+        KEEPFILTERS ( 'fact_customer'[Churn Score] >= _Threshold )
+    )
+RETURN
+    _Result","base:Active Customers; threshold:At-Risk Score Threshold","customers at risk; likely churners"
+"At-Risk MRR","Monthly recurring revenue of at-risk customers: revenue that can still be saved. USD per month; higher is worse.
+Formula: MRR of active customers with Churn Score >= At-Risk Score Threshold.
+Compare with MRR Lost, the revenue already gone.","","","[""MRR""]","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-AR-03","At Risk","Filtered","Primary","USD per month","Higher is worse","Customer","Respects filters","Approved","VAR _Threshold = [At-Risk Score Threshold]
+VAR _Result =
+    CALCULATE (
+        [MRR],
+        KEEPFILTERS ( 'fact_customer'[Churn] = 0 ),
+        KEEPFILTERS ( 'fact_customer'[Churn Score] >= _Threshold )
+    )
+RETURN
+    _Result","base:MRR; threshold:At-Risk Score Threshold","recoverable MRR; revenue at risk"
+"At-Risk CLTV","Predicted lifetime value of at-risk customers. USD; higher is worse.
+Formula: Customer Lifetime Value of active customers with Churn Score >= At-Risk Score Threshold.
+Long-term view of At-Risk MRR.","","","[""CLTV""]","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-AR-04","At Risk","Filtered","Supporting","USD","Higher is worse","Customer","Respects filters","Approved","VAR _Threshold = [At-Risk Score Threshold]
+VAR _Result =
+    CALCULATE (
+        [Customer Lifetime Value],
+        KEEPFILTERS ( 'fact_customer'[Churn] = 0 ),
+        KEEPFILTERS ( 'fact_customer'[Churn Score] >= _Threshold )
+    )
+RETURN
+    _Result","base:Customer Lifetime Value; threshold:At-Risk Score Threshold","lifetime value at risk"
+"At-Risk Share","Share of active customers who are at risk of churning. Percent; higher is worse.
+Formula: At-Risk Customers / Active Customers.
+Use At-Risk Customers for the count.","","","","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-AR-05","At Risk","Ratio","Supporting","%","Higher is worse","Customer","Respects filters","Approved","DIVIDE ( [At-Risk Customers], [Active Customers] )","numerator:At-Risk Customers; denominator:Active Customers","at-risk rate; share at risk"
+"Customers","Number of customers in the selection; the base count every churn and risk ratio divides by. Count; neutral.
+Formula: rows of fact_customer (one row per customer, Q3 snapshot).
+Use Active Customers for the customers who stayed or joined.","","","","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-CB-01","Customer Base","Base","Primary","customers","Neutral","Customer","Respects filters","Approved","COUNTROWS ( 'fact_customer' )","","customer count; subscribers"
+"Active Customers","Customers who did not churn in the quarter (status Stayed or Joined). Count; higher is better.
+Formula: Customers where Churn = 0.
+Complement of Churned Customers; denominator of At-Risk Share.","","","","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-CB-02","Customer Base","Filtered","Supporting","customers","Higher is better","Customer","Respects filters","Approved","CALCULATE (
+    [Customers],
+    KEEPFILTERS ( 'fact_customer'[Churn] = 0 ) // status Stayed or Joined
+)","base:Customers","retained customers; remaining customers"
+"Churned Customers","Customers who left during the quarter (status Churned). Count; higher is worse.
+Formula: Customers where Churn = 1.
+Numerator of Churn Rate; Churn Category and Churn Reason are filled only for these customers.","","","","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-CH-01","Churn","Filtered","Supporting","customers","Higher is worse","Customer","Respects filters","Approved","CALCULATE (
+    [Customers],
+    KEEPFILTERS ( 'fact_customer'[Churn] = 1 ) // Churn = 1 only when Customer Status = Churned (checked in nb_silver_telco)
+)","base:Customers","lost customers; churners"
+"Churn Rate","Share of the customers in the selection who churned in the quarter. Percent; higher is worse.
+Formula: Churned Customers / Customers.
+Use Company Churn Rate for the fixed all-customer benchmark.","","","","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-CH-02","Churn","Ratio","Primary","%","Higher is worse","Customer","Respects filters","Approved","DIVIDE ( [Churned Customers], [Customers] )","numerator:Churned Customers; denominator:Customers","attrition rate; customer churn %"
+"Company Churn Rate","Churn rate of all customers, ignoring every filter and slicer: the fixed benchmark for comparisons. Percent; higher is worse.
+Formula: Churn Rate with all filters removed.
+Compare with Churn Rate, which follows the selection.","","","","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-CH-03","Churn","Benchmark","Supporting","%","Higher is worse","Customer","Ignores all filters","Approved","CALCULATE (
+    [Churn Rate],
+    REMOVEFILTERS ()
+)","unfiltered:Churn Rate","overall churn rate; average churn rate"
+"Churn Rate Gap (pp)","Difference between the selection's churn rate and the company churn rate, in percentage points. Points; higher is worse.
+Formula: (Churn Rate - Company Churn Rate) x 100; blank when Churn Rate is blank.
+Positive values churn more than the company average.","","","","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-CH-04","Churn","Variance","Supporting","percentage points","Higher is worse","Customer","Respects filters","Approved","VAR _ChurnRate = [Churn Rate]
+VAR _Benchmark = [Company Churn Rate]
+VAR _Result =
+    IF (
+        NOT ISBLANK ( _ChurnRate ),
+        ( _ChurnRate - _Benchmark ) * 100
+    )
+RETURN
+    _Result","value:Churn Rate; benchmark:Company Churn Rate","churn gap; churn variance vs average"
+"Customer Lifetime Value","Predicted customer lifetime value (CLTV) of the customers in the selection, as provided by the source dataset. USD; higher is better.
+Formula: sum of CLTV.
+Base for CLTV Lost and At-Risk CLTV.","","","[""CLTV""]","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-LV-01","Lifetime Value","Base","Supporting","USD","Higher is better","Customer","Respects filters","Draft","SUM ( 'fact_customer'[CLTV] )","","lifetime value; LTV"
+"CLTV Lost","Predicted lifetime value of the customers who churned in the quarter. USD; higher is worse.
+Formula: Customer Lifetime Value where Churn = 1.
+Per-customer view: Avg CLTV per Churned Customer.","","","[""CLTV""]","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-LV-02","Lifetime Value","Filtered","Primary","USD","Higher is worse","Customer","Respects filters","Approved","CALCULATE (
+    [Customer Lifetime Value],
+    KEEPFILTERS ( 'fact_customer'[Churn] = 1 )
+)","base:Customer Lifetime Value","lost lifetime value; churned CLTV"
+"Avg CLTV per Churned Customer","Average predicted lifetime value of one churned customer. USD per customer; higher is worse.
+Formula: CLTV Lost / Churned Customers.
+Shows how valuable the customers who left were, independent of how many left.","","","[""CLTV""]","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-LV-03","Lifetime Value","Ratio","Supporting","USD per customer","Higher is worse","Customer","Respects filters","Approved","DIVIDE ( [CLTV Lost], [Churned Customers] )","numerator:CLTV Lost; denominator:Churned Customers","average lost lifetime value"
+"MRR","Monthly recurring revenue: the monthly charge of the customers in the selection. USD per month; higher is better.
+Formula: sum of Monthly Charge.
+Use MRR Lost or At-Risk MRR for the churned or at-risk part of it.","","","[""MRR""]","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-RV-01","Revenue","Base","Supporting","USD per month","Higher is better","Customer","Respects filters","Approved","SUM ( 'fact_customer'[Monthly Charge] )","","monthly recurring revenue; monthly revenue"
+"MRR Lost","Monthly recurring revenue of the customers who churned in the quarter. USD per month; higher is worse.
+Formula: MRR where Churn = 1.
+Share of total MRR: MRR Lost %.","","","[""MRR""]","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-RV-02","Revenue","Filtered","Primary","USD per month","Higher is worse","Customer","Respects filters","Approved","CALCULATE (
+    [MRR],
+    KEEPFILTERS ( 'fact_customer'[Churn] = 1 )
+)","base:MRR","lost revenue; churned MRR"
+"MRR Lost %","Share of monthly recurring revenue that belonged to churned customers. Percent; higher is worse.
+Formula: MRR Lost / MRR.
+Revenue view of Churn Rate: above Churn Rate when churners paid more than average.","","","[""MRR""]","KPI catalog|https://github.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/blob/main/projects/telco/docs/kpi-catalog.md","TELCO-RV-03","Revenue","Ratio","Supporting","%","Higher is worse","Customer","Respects filters","Approved","DIVIDE ( [MRR Lost], [MRR] )","numerator:MRR Lost; denominator:MRR","revenue churn rate; MRR churn %"

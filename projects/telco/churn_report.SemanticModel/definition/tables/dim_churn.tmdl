@@ -1,0 +1,47 @@
+table dim_churn
+	lineageTag: 4debb862-6024-4371-b727-3b08d5722189
+
+	column churn_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3dba612a-2b68-4bc7-8b88-d1f02c75d971
+		summarizeBy: none
+		sourceColumn: churn_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Status'
+		dataType: string
+		lineageTag: 7ccb1165-4d84-4b5f-af49-ad619ef3f832
+		summarizeBy: none
+		sourceColumn: Customer Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Churn Category'
+		dataType: string
+		lineageTag: 79837dd4-2a93-4e84-814c-5ffbcd5443e8
+		summarizeBy: none
+		sourceColumn: Churn Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Churn Reason'
+		dataType: string
+		lineageTag: 1c4dda3c-7f67-4479-a106-dfcdfb1eb4e6
+		summarizeBy: none
+		sourceColumn: Churn Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_churn = m
+		mode: import
+		source =
+				let
+				  Source = fnGold("dim_churn")
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

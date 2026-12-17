@@ -1,0 +1,5 @@
+# tools/kpi_catalog.js --check compares these generated files byte for byte: keep LF on every OS
+docs/kpi-catalog.md text eol=lf
+docs/kpi-catalog.json text eol=lf
+# the Purview CSV is written with CRLF on purpose; store it untouched
+docs/purview-glossary-terms.csv -text

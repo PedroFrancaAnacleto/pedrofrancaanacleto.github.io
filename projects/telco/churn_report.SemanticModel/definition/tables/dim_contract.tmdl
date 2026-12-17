@@ -1,0 +1,62 @@
+table dim_contract
+	lineageTag: 4069ecfb-a897-400d-a98c-7d3992742325
+
+	column contract_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6d00e537-dd87-466a-a313-28f52bf519d4
+		summarizeBy: none
+		sourceColumn: contract_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contract
+		dataType: string
+		lineageTag: 96f068e6-8b84-4060-bb72-777e810dc3dc
+		summarizeBy: none
+		sourceColumn: Contract
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: 2cf5eb21-c2ce-4c95-91b0-9eeb54d48f1d
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Paperless Billing'
+		dataType: int64
+		formatString: 0
+		lineageTag: a0cbe2d1-922a-4c11-82be-77426d0dbf38
+		summarizeBy: none
+		sourceColumn: Paperless Billing
+
+		annotation SummarizationSetBy = Automatic
+
+	column Offer
+		dataType: string
+		lineageTag: d8efc61c-7b6d-4c86-ad63-85610564a70a
+		summarizeBy: none
+		sourceColumn: Offer
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Marketing offer accepted, with blanks shown as "No Offer".
+	column 'Offer Label' = IF ( LEN ( 'dim_contract'[Offer] ) = 0, "No Offer", 'dim_contract'[Offer] )
+		dataType: string
+		lineageTag: 320568d9-1f0c-425b-be62-e45b6e6e7d99
+		summarizeBy: none
+
+	partition dim_contract = m
+		mode: import
+		source =
+				let
+				  Source = fnGold("dim_contract")
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

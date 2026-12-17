@@ -1,0 +1,95 @@
+table dim_location
+	lineageTag: a6f12489-08c4-4ee3-9c36-f9cb905069ff
+
+	column location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: db8d711a-2743-4513-8854-6d7bdc4b62da
+		summarizeBy: none
+		sourceColumn: location_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 30f09734-82dc-4b42-896e-e6e0c3c338d0
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 6a6e04cd-19e4-4f57-bb96-d02067573cde
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 03196b0f-57d6-45f7-b4b9-aea30967d507
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Zip Code'
+		dataType: string
+		lineageTag: 1d7e907e-98d3-4b62-b4f6-29f02fef80eb
+		summarizeBy: none
+		sourceColumn: Zip Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lat Long'
+		dataType: string
+		lineageTag: 6fd294ae-a1fb-49bf-a4ba-2a1db528ce34
+		summarizeBy: none
+		sourceColumn: Lat Long
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		lineageTag: 4b57f906-ff0a-47cc-af04-0de2ed1c5cca
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: 28c95a34-1973-4216-92df-baf9d0f88322
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Population
+		dataType: int64
+		formatString: 0
+		lineageTag: b107b293-22cc-4d18-af5c-e6439b70db66
+		summarizeBy: none
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_location = m
+		mode: import
+		source =
+				let
+				  Source = fnGold("dim_location")
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

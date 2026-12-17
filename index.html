@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pedro Anacleto · Dados</title>
-<meta name="claude:search" content="Portfólio profissional de dados em uma página, com barra lateral fixa e botão para alternar todo o conteúdo entre português e inglês: apresentação, mapa de competências por categorias, espaço para projetos, formação e contato. Visual sóbrio em branco, grafite e azul-petróleo, parecido com um currículo online bilíngue.">
 <meta name="description" content="Pedro França Anacleto: Data Technical Lead | Data Generalist">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -373,7 +372,11 @@ nav a{border-left:0;padding-left:0;margin-left:0}
      {year:'2027', stack:'Power BI, Fabric', repo:'https://github.com/...', page:'projetos/nome.html',
       pt:{title:'Nome do projeto', summary:'Uma ou duas frases sobre o problema e o resultado.'},
       en:{title:'Project name', summary:'One or two sentences on the problem and the result.'}} */
-  const projects = [];
+  const projects = [
+    {year:'2026', stack:'Microsoft Fabric, PySpark, Power BI, DAX', repo:'https://github.com/pedrofrancaanacleto/pedrofrancaanacleto.github.io/tree/main/projects/telco',
+     pt:{title:'Churn de clientes em telecom', summary:'Pipeline no Microsoft Fabric em arquitetura medalhão e relatório executivo em Power BI: 1 em cada 4 clientes saiu no trimestre, e 1.385 clientes em risco concentram US$ 84 mil de receita mensal que ainda pode ser retida.'},
+     en:{title:'Telco customer churn', summary:'Microsoft Fabric pipeline into a medallion lakehouse and an executive Power BI report: 1 in 4 customers left in the quarter, and 1,385 at-risk customers hold $84K of monthly revenue that can still be retained.'}}
+  ];
 
   const tr = (v, L) => typeof v === 'string' ? v : v[L];
 

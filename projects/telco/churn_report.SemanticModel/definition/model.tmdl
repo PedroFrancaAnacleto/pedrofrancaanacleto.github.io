@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["WorkspaceId","LakehouseId","fnGold","fact_customer","dim_contract","dim_churn","dim_customer","dim_location","dim_services"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","TMDLView_Desktop","DevMode","MCP-PBIModeling"]
+
+ref table dim_contract
+ref table fact_customer
+ref table dim_churn
+ref table dim_customer
+ref table dim_location
+ref table dim_services
+
+ref cultureInfo en-US
+

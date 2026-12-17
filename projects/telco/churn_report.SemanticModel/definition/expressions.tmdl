@@ -1,0 +1,29 @@
+expression fnGold =
+		let
+		    Source = (tableName as text) as table =>
+		let
+		    Fonte  = AzureStorage.DataLake(
+		                "https://onelake.dfs.fabric.microsoft.com/" & WorkspaceId & "/" & LakehouseId & "/Tables/dbo",
+		                [HierarchicalNavigation = true]),
+		    Linha  = Table.SelectRows(Fonte, each Text.TrimEnd([Name], "/") = tableName),
+		    Pasta  = Linha{0}[Content],
+		    Tabela = DeltaLake.Table(Pasta)
+		in
+		    Tabela
+		in
+		    Source
+	lineageTag: d22dfc1f-d013-4290-a54c-1a71a90a7a9e
+
+	annotation PBI_ResultType = Function
+
+expression WorkspaceId = "8f1b82e5-4cc9-444c-b5ac-17d21ca23764" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+	lineageTag: 3f1fdd40-73f4-43c3-b309-8e628bb66d85
+
+	annotation PBI_ResultType = Text
+
+/// Lakehouse ID of lh_telco (gold Delta tables under Tables/dbo). Replace with your own lakehouse ID.
+expression LakehouseId = "fb5d41c9-77dd-4ad6-a16a-bddb8682affb" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+	lineageTag: 405f1397-bff5-41ec-973f-42e2ac0ea19f
+
+	annotation PBI_ResultType = Text
+

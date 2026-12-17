@@ -1,0 +1,22 @@
+relationship AutoDetected_7d4f9d74-7eb4-475b-be0a-052f424e6d25
+	fromColumn: fact_customer.contract_key
+	toColumn: dim_contract.contract_key
+
+relationship AutoDetected_65ae6eec-09ed-4493-a33c-83c545c667c3
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_customer.customer_key
+	toColumn: fact_customer.customer_key
+
+relationship AutoDetected_aba85db6-0193-43c7-809f-81cfb8473aec
+	fromColumn: fact_customer.location_key
+	toColumn: dim_location.location_key
+
+relationship AutoDetected_ce86961b-75c1-45b6-9658-057ef7e5b35e
+	fromColumn: fact_customer.services_key
+	toColumn: dim_services.services_key
+
+relationship AutoDetected_24e33f29-8328-42e1-ac27-9caefb7ea172
+	fromColumn: fact_customer.churn_key
+	toColumn: dim_churn.churn_key
+
