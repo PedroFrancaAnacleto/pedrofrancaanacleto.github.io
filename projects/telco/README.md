@@ -14,8 +14,9 @@ An end-to-end analytics project on a churn dataset for a fictional telecom compa
 | Bronze | `Files/bronze/telco` | Raw Parquet files, one folder per split. |
 | Silver | `nb_silver_telco` → `silver_clientes` | Combines the 3 splits into one Delta table, fixes data types and stops the run if any validation fails (row counts, unique IDs, valid flags). |
 | Gold | `nb_gold_telco` → star schema | Builds 5 dimensions (customer, location, contract, services, churn) and `fact_customer`, with hashed keys and integrity checks. |
-| Model | `churn_report.SemanticModel` | Imports the gold tables from OneLake and adds 18 DAX measures (churn rate, revenue lost, at-risk revenue) plus tenure and age bands. |
+| Model | `churn_report.SemanticModel` | Imports the gold tables from OneLake and adds 18 DAX measures (churn rate, revenue lost, at-risk revenue), tenure and age bands, and a Brazilian Portuguese (pt-BR) translation layer. |
 | Report | `churn_report.Report` | Three pages: **Churn at a glance**, **Why customers leave** and **Who to save next**. |
+| Report (pt-BR) | `churn_report_pt-BR.Report` | The same three pages in Brazilian Portuguese, generated from the English report. |
 
 Column names and values keep the source's original language (English). The notebooks are documented in Portuguese.
 
@@ -32,6 +33,7 @@ Column names and values keep the source's original language (English). The noteb
 - **Metric governance:** every DAX measure has one definition, a business description and a taxonomy, checked by a script and published as a [KPI catalog](docs/kpi-catalog.md).
 - **Version control:** the report and model are stored as text (PBIP: PBIR and TMDL), so every change shows up as a readable diff in Git.
 - **Storytelling:** each report page answers one executive question, with a headline that states the finding.
+- **Localization:** one model serves an English and a Brazilian Portuguese report, with translated field names, category values and text (see [Languages](#languages)).
 
 ## Repository layout
 
@@ -40,15 +42,28 @@ telco/
 ├── pipeline/            Fabric data pipeline export (JSON)
 ├── notebook/            PySpark notebooks: bronze → silver → gold
 ├── churn_report.pbip    Power BI project; open this in Power BI Desktop
+├── churn_report_pt-BR.pbip       the Brazilian Portuguese report on the same model
 ├── churn_report.SemanticModel/   model definition (TMDL)
 ├── churn_report.Report/          report definition (PBIR) and theme
+├── churn_report_pt-BR.Report/    pt-BR report, generated: do not edit by hand
 ├── tools/kpi_catalog.js validates the measures and rebuilds the KPI catalog
+├── tools/build_ptbr_report.js    rebuilds the pt-BR report from the English one
 └── docs/                architecture diagram, DAX standard, KPI catalog
 ```
 
 ## Metrics
 
 Every measure follows one [DAX measure standard](docs/dax-measure-standard.md), combining Microsoft's and SQLBI's rules: formatted DAX, a three-line description and `KPI_*` taxonomy annotations stored in the model. `node tools/kpi_catalog.js` turns them into the [KPI catalog](docs/kpi-catalog.md) (dictionary and lineage), a JSON export and a Purview glossary import file.
+
+## Languages
+
+The report is published in English and Brazilian Portuguese. Power BI's Publish to web, which embeds a report on a public page without sign-in, does not support multiple-language reports, so each language is its own report on the same semantic model:
+
+- **Field names:** the model has a `pt-BR` culture that translates table, column and measure names, descriptions and display folders. Signed-in users of the Power BI service whose language is Portuguese see these names in the field list and in Copilot.
+- **Category values:** six columns (contract, payment method, offer, internet type, churn category and churn reason) have a `(pt-BR)` twin in the `pt-BR` display folder, calculated from the English value.
+- **Report text:** `node tools/build_ptbr_report.js` copies the English report into `churn_report_pt-BR.Report`, translates page names, titles, subtitles, textboxes and alt text from [`tools/report-text.pt-BR.json`](tools/report-text.pt-BR.json), binds the visuals to the `(pt-BR)` columns and renames every field for the visual. It stops if any text has no translation. Run it after every change to the English report; `--check` reports whether the pt-BR report is current.
+
+The terms churn, MRR and CLTV stay in English in both reports, as Brazilian data teams use them.
 
 ## Run it yourself
 

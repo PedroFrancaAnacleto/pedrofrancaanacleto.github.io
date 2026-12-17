@@ -124,6 +124,21 @@ table dim_services
 		lineageTag: 3a17a3e5-448d-4a98-86c7-549306445acc
 		summarizeBy: none
 
+	/// Internet type in Brazilian Portuguese, with blanks shown as "Sem internet", for the pt-BR report.
+	column 'Internet Type Label (pt-BR)' =
+			SWITCH (
+			    'dim_services'[Internet Type Label],
+			    "Fiber Optic", "Fibra óptica",
+			    "Cable", "Cabo",
+			    "No Internet", "Sem internet",
+			    'dim_services'[Internet Type Label]
+			)
+		dataType: string
+		displayFolder: pt-BR
+		lineageTag: 7b307668-fdd5-4797-849a-32bd4d168772
+		summarizeBy: none
+		sortByColumn: 'Internet Type Label'
+
 	partition dim_services = m
 		mode: import
 		source =

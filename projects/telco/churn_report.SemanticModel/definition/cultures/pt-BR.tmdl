@@ -1,0 +1,214 @@
+cultureInfo pt-BR
+	translations
+		model Model
+			table dim_contract
+				caption: Contrato
+				column Contract
+					caption: Contrato (inglês)
+				column 'Payment Method'
+					caption: Forma de pagamento (inglês)
+				column 'Paperless Billing'
+					caption: Fatura digital
+				column Offer
+					caption: Oferta (original)
+				column 'Offer Label'
+					caption: Oferta (inglês)
+					description: Oferta de marketing aceita, com vazios exibidos como "No Offer" (valores em inglês).
+				column 'Contract (pt-BR)'
+					caption: Contrato
+					description: Prazo do contrato em português, para o relatório pt-BR.
+				column 'Payment Method (pt-BR)'
+					caption: Forma de pagamento
+					description: Forma de pagamento em português, para o relatório pt-BR.
+				column 'Offer Label (pt-BR)'
+					caption: Oferta
+					description: Oferta de marketing em português, com vazios exibidos como "Sem oferta", para o relatório pt-BR.
+			table fact_customer
+				caption: Base de clientes
+				column 'Tenure in Months'
+					caption: Meses de permanência
+				column 'Monthly Charge'
+					caption: Mensalidade
+				column 'Total Charges'
+					caption: Total cobrado
+				column 'Total Refunds'
+					caption: Total reembolsado
+				column 'Total Extra Data Charges'
+					caption: Total de cobranças extras de dados
+				column 'Total Long Distance Charges'
+					caption: Total de tarifas de longa distância
+				column 'Total Revenue'
+					caption: Receita total
+				column 'Avg Monthly Long Distance Charges'
+					caption: Média mensal de tarifas de longa distância
+				column 'Avg Monthly GB Download'
+					caption: Média mensal de GB baixados
+				column 'Satisfaction Score'
+					caption: Nota de satisfação
+				column 'Churn Score'
+					caption: Score de churn
+				column CLTV
+					caption: CLTV
+				column Churn
+					caption: Churn (0/1)
+				column Quarter
+					caption: Trimestre
+				column 'Tenure Band'
+					caption: Faixa de permanência
+					description: Permanência do cliente agrupada em faixas do ciclo de vida (meses). Usada como eixo do ciclo de vida porque os dados são um único retrato.
+				measure Customers
+					caption: Clientes
+					description: Número de clientes na seleção; a base pela qual todas as taxas de churn e de risco são divididas. Contagem; neutro. Fórmula: linhas de fact_customer (uma linha por cliente, retrato do 3º trimestre). Use Clientes ativos para os clientes que ficaram ou entraram.
+					displayFolder: Base de clientes
+				measure 'Churned Customers'
+					caption: Clientes perdidos
+					description: Clientes que saíram durante o trimestre (status Churned). Contagem; quanto maior, pior. Fórmula: Clientes onde Churn = 1. Numerador da Taxa de churn; Categoria de churn e Motivo de churn só são preenchidos para estes clientes.
+					displayFolder: Churn
+				measure 'Active Customers'
+					caption: Clientes ativos
+					description: Clientes que não saíram no trimestre (status Stayed ou Joined). Contagem; quanto maior, melhor. Fórmula: Clientes onde Churn = 0. Complemento de Clientes perdidos; denominador de % de clientes em risco.
+					displayFolder: Base de clientes
+				measure 'Churn Rate'
+					caption: Taxa de churn
+					description: Parcela dos clientes da seleção que saíram no trimestre. Percentual; quanto maior, pior. Fórmula: Clientes perdidos / Clientes. Use Taxa de churn da empresa para a referência fixa de todos os clientes.
+					displayFolder: Churn
+				measure 'Company Churn Rate'
+					caption: Taxa de churn da empresa
+					description: Taxa de churn de todos os clientes, ignorando todos os filtros e segmentações: a referência fixa para comparações. Percentual; quanto maior, pior. Fórmula: Taxa de churn sem nenhum filtro. Compare com a Taxa de churn, que segue a seleção.
+					displayFolder: Churn
+				measure 'Churn Rate Gap (pp)'
+					caption: Diferença da taxa de churn (p.p.)
+					description: Diferença entre a taxa de churn da seleção e a taxa de churn da empresa, em pontos percentuais. Pontos; quanto maior, pior. Fórmula: (Taxa de churn - Taxa de churn da empresa) x 100; em branco quando a Taxa de churn está em branco. Valores positivos indicam mais churn que a média da empresa.
+					displayFolder: Churn
+				measure MRR
+					caption: MRR
+					description: Receita recorrente mensal: a mensalidade dos clientes da seleção. USD por mês; quanto maior, melhor. Fórmula: soma de Mensalidade. Use MRR perdido ou MRR em risco para a parte perdida ou em risco.
+					displayFolder: Receita
+				measure 'MRR Lost'
+					caption: MRR perdido
+					description: Receita recorrente mensal dos clientes que saíram no trimestre. USD por mês; quanto maior, pior. Fórmula: MRR onde Churn = 1. Parcela do MRR total: MRR perdido %.
+					displayFolder: Receita
+				measure 'MRR Lost %'
+					caption: MRR perdido %
+					description: Parcela da receita recorrente mensal que pertencia a clientes que saíram. Percentual; quanto maior, pior. Fórmula: MRR perdido / MRR. Visão de receita da Taxa de churn: fica acima dela quando quem saiu pagava mais que a média.
+					displayFolder: Receita
+				measure 'CLTV Lost'
+					caption: CLTV perdido
+					description: Valor do ciclo de vida previsto dos clientes que saíram no trimestre. USD; quanto maior, pior. Fórmula: Valor do ciclo de vida do cliente onde Churn = 1. Visão por cliente: CLTV médio por cliente perdido.
+					displayFolder: Valor do ciclo de vida
+				measure 'Avg CLTV per Churned Customer'
+					caption: CLTV médio por cliente perdido
+					description: Valor do ciclo de vida previsto médio de um cliente perdido. USD por cliente; quanto maior, pior. Fórmula: CLTV perdido / Clientes perdidos. Mostra quão valiosos eram os clientes que saíram, independentemente de quantos saíram.
+					displayFolder: Valor do ciclo de vida
+				measure 'At-Risk Customers'
+					caption: Clientes em risco
+					description: Clientes ativos com Score de churn igual ou acima do limite de risco (65). Contagem; quanto maior, pior. Fórmula: Clientes ativos onde Score de churn >= limite de risco. Os clientes que a retenção deve contatar; parcela da base ativa: % de clientes em risco.
+					displayFolder: Em risco
+				measure 'At-Risk MRR'
+					caption: MRR em risco
+					description: Receita recorrente mensal dos clientes em risco: receita que ainda pode ser salva. USD por mês; quanto maior, pior. Fórmula: MRR dos clientes ativos com Score de churn >= limite de risco. Compare com MRR perdido, a receita que já se foi.
+					displayFolder: Em risco
+				measure 'At-Risk CLTV'
+					caption: CLTV em risco
+					description: Valor do ciclo de vida previsto dos clientes em risco. USD; quanto maior, pior. Fórmula: Valor do ciclo de vida do cliente para clientes ativos com Score de churn >= limite de risco. Visão de longo prazo do MRR em risco.
+					displayFolder: Em risco
+				measure 'At-Risk Share'
+					caption: % de clientes em risco
+					description: Parcela dos clientes ativos que estão em risco de churn. Percentual; quanto maior, pior. Fórmula: Clientes em risco / Clientes ativos. Use Clientes em risco para a contagem.
+					displayFolder: Em risco
+				measure 'Customer Lifetime Value'
+					caption: Valor do ciclo de vida do cliente (CLTV)
+					description: Valor do ciclo de vida previsto do cliente (CLTV) dos clientes da seleção, conforme fornecido pelo conjunto de dados de origem. USD; quanto maior, melhor. Fórmula: soma de CLTV. Base para CLTV perdido e CLTV em risco.
+					displayFolder: Valor do ciclo de vida
+			table dim_churn
+				caption: Status e motivo de churn
+				column 'Customer Status'
+					caption: Status do cliente
+				column 'Churn Category'
+					caption: Categoria de churn (inglês)
+				column 'Churn Reason'
+					caption: Motivo de churn (inglês)
+				column 'Churn Category (pt-BR)'
+					caption: Categoria de churn
+					description: Categoria de churn informada, em português, para o relatório pt-BR.
+				column 'Churn Reason (pt-BR)'
+					caption: Motivo de churn
+					description: Motivo de churn informado, em português, para o relatório pt-BR.
+			table dim_customer
+				caption: Cliente
+				column 'Customer ID'
+					caption: ID do cliente
+				column Gender
+					caption: Gênero
+				column Age
+					caption: Idade
+				column 'Under 30'
+					caption: Menos de 30 anos
+				column 'Senior Citizen'
+					caption: Idoso
+				column Married
+					caption: Casado(a)
+				column Partner
+					caption: Tem parceiro(a)
+				column Dependents
+					caption: Tem dependentes
+				column 'Number of Dependents'
+					caption: Número de dependentes
+				column 'Referred a Friend'
+					caption: Indicou um amigo
+				column 'Number of Referrals'
+					caption: Número de indicações
+				column 'Age Band'
+					caption: Faixa etária
+					description: Idade do cliente agrupada em faixas (anos).
+			table dim_location
+				caption: Localização
+				column Country
+					caption: País
+				column State
+					caption: Estado
+				column City
+					caption: Cidade
+				column 'Zip Code'
+					caption: Código postal
+				column 'Lat Long'
+					caption: Latitude e longitude
+				column Latitude
+					caption: Latitude
+				column Longitude
+					caption: Longitude
+				column Population
+					caption: População
+			table dim_services
+				caption: Serviços
+				column 'Phone Service'
+					caption: Telefonia
+				column 'Multiple Lines'
+					caption: Múltiplas linhas
+				column 'Internet Service'
+					caption: Internet
+				column 'Internet Type'
+					caption: Tipo de internet (original)
+				column 'Online Security'
+					caption: Segurança online
+				column 'Online Backup'
+					caption: Backup online
+				column 'Device Protection Plan'
+					caption: Plano de proteção do aparelho
+				column 'Premium Tech Support'
+					caption: Suporte técnico premium
+				column 'Streaming TV'
+					caption: Streaming de TV
+				column 'Streaming Movies'
+					caption: Streaming de filmes
+				column 'Streaming Music'
+					caption: Streaming de música
+				column 'Unlimited Data'
+					caption: Dados ilimitados
+				column 'Internet Type Label'
+					caption: Tipo de internet (inglês)
+					description: Tipo de internet com vazios exibidos como "No Internet" (clientes sem internet; valores em inglês).
+				column 'Internet Type Label (pt-BR)'
+					caption: Tipo de internet
+					description: Tipo de internet em português, com vazios exibidos como "Sem internet", para o relatório pt-BR.
+

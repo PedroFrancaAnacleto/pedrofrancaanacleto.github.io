@@ -276,6 +276,35 @@
           "selector": {
             "id": "default"
           }
+        },
+        {
+          "properties": {
+            "titleContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'active customers, score >= 65'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "fact_customer.At-Risk MRR",
+            "id": "50674184"
+          }
         }
       ],
       "referenceLabelValue": [

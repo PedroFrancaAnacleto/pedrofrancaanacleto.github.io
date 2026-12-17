@@ -21,4 +21,5 @@ ref table dim_location
 ref table dim_services
 
 ref cultureInfo en-US
+ref cultureInfo pt-BR
 

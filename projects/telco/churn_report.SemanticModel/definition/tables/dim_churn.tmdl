@@ -35,6 +35,55 @@ table dim_churn
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Reported churn category in Brazilian Portuguese, for the pt-BR report.
+	column 'Churn Category (pt-BR)' =
+			SWITCH (
+			    'dim_churn'[Churn Category],
+			    "Attitude", "Atitude",
+			    "Competitor", "Concorrência",
+			    "Dissatisfaction", "Insatisfação",
+			    "Other", "Outros",
+			    "Price", "Preço",
+			    'dim_churn'[Churn Category]
+			)
+		dataType: string
+		displayFolder: pt-BR
+		lineageTag: bc5a2042-984d-4438-9b02-5437ca2362c8
+		summarizeBy: none
+		sortByColumn: 'Churn Category'
+
+	/// Reported churn reason in Brazilian Portuguese, for the pt-BR report.
+	column 'Churn Reason (pt-BR)' =
+			SWITCH (
+			    'dim_churn'[Churn Reason],
+			    "Attitude of service provider", "Atitude da operadora",
+			    "Attitude of support person", "Atitude do atendente",
+			    "Competitor had better devices", "Concorrente tinha aparelhos melhores",
+			    "Competitor made better offer", "Concorrente fez oferta melhor",
+			    "Competitor offered higher download speeds", "Concorrente ofereceu mais velocidade de download",
+			    "Competitor offered more data", "Concorrente ofereceu mais dados",
+			    "Deceased", "Falecimento",
+			    "Don't know", "Não sabe",
+			    "Extra data charges", "Cobranças extras de dados",
+			    "Lack of affordable download/upload speed", "Falta de velocidade de download/upload acessível",
+			    "Lack of self-service on Website", "Falta de autoatendimento no site",
+			    "Limited range of services", "Variedade limitada de serviços",
+			    "Long distance charges", "Tarifas de longa distância",
+			    "Moved", "Mudança de endereço",
+			    "Network reliability", "Confiabilidade da rede",
+			    "Poor expertise of online support", "Pouca competência do suporte online",
+			    "Poor expertise of phone support", "Pouca competência do suporte telefônico",
+			    "Price too high", "Preço alto demais",
+			    "Product dissatisfaction", "Insatisfação com o produto",
+			    "Service dissatisfaction", "Insatisfação com o serviço",
+			    'dim_churn'[Churn Reason]
+			)
+		dataType: string
+		displayFolder: pt-BR
+		lineageTag: 65bac81b-0a1b-44f6-bbcb-c2a27498c398
+		summarizeBy: none
+		sortByColumn: 'Churn Reason'
+
 	partition dim_churn = m
 		mode: import
 		source =

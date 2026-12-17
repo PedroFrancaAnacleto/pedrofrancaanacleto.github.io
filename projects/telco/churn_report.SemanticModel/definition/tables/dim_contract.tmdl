@@ -50,6 +50,44 @@ table dim_contract
 		lineageTag: 320568d9-1f0c-425b-be62-e45b6e6e7d99
 		summarizeBy: none
 
+	/// Contract term in Brazilian Portuguese, for the pt-BR report.
+	column 'Contract (pt-BR)' =
+			SWITCH (
+			    'dim_contract'[Contract],
+			    "Month-to-Month", "Mensal",
+			    "One Year", "1 ano",
+			    "Two Year", "2 anos",
+			    'dim_contract'[Contract]
+			)
+		dataType: string
+		displayFolder: pt-BR
+		lineageTag: f18334f0-8d1a-4eb9-8f03-593712f3bb77
+		summarizeBy: none
+		sortByColumn: Contract
+
+	/// Payment method in Brazilian Portuguese, for the pt-BR report.
+	column 'Payment Method (pt-BR)' =
+			SWITCH (
+			    'dim_contract'[Payment Method],
+			    "Bank Withdrawal", "Débito em conta",
+			    "Credit Card", "Cartão de crédito",
+			    "Mailed Check", "Cheque pelo correio",
+			    'dim_contract'[Payment Method]
+			)
+		dataType: string
+		displayFolder: pt-BR
+		lineageTag: 894d8b49-fb0f-4a78-8dd5-7e5a9bc9e5e1
+		summarizeBy: none
+		sortByColumn: 'Payment Method'
+
+	/// Marketing offer in Brazilian Portuguese, with blanks shown as "Sem oferta", for the pt-BR report.
+	column 'Offer Label (pt-BR)' = IF ( LEN ( 'dim_contract'[Offer] ) = 0, "Sem oferta", SUBSTITUTE ( 'dim_contract'[Offer], "Offer", "Oferta" ) )
+		dataType: string
+		displayFolder: pt-BR
+		lineageTag: 445a7b28-f6ca-4a38-acdf-6f0fd1039187
+		summarizeBy: none
+		sortByColumn: 'Offer Label'
+
 	partition dim_contract = m
 		mode: import
 		source =
