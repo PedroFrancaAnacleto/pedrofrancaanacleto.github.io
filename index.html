@@ -103,8 +103,12 @@ section>.sec-h{grid-column:1;align-self:start}
 section>.sec-body{grid-column:2}
 h2{font-size:var(--t-h2);letter-spacing:-.006em}
 .note{color:var(--soft);max-width:62ch}
-.about{font-size:var(--t-lead);max-width:62ch;line-height:1.65}
-.about+.about{margin-top:14px;font-size:var(--t-body);color:var(--soft)}
+/* sobre: a história em prosa contínua, com o retrato ao lado */
+.about-wrap{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:20px 32px;align-items:start}
+.portrait{margin:0}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.about{font-size:var(--t-lead);max-width:62ch;line-height:1.7}
+.about+.about{margin-top:16px}
 
 /* seções recolhíveis */
 .sec-toggle{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;cursor:pointer;font:inherit;color:inherit;border-radius:4px}
@@ -215,6 +219,8 @@ section>.sec-h,section>.sec-body{grid-column:1}
 .tree-fig{display:none}
 }
 @media(max-width:640px){
+.about-wrap{grid-template-columns:minmax(0,1fr)}
+.portrait{width:120px}
 .courses li{grid-template-columns:minmax(0,1fr) auto}
 .courses time{grid-row:2;grid-column:1}
 .genus{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -300,8 +306,14 @@ section>.sec-h,section>.sec-body{grid-column:1}
 <section id="sobre">
   <h2 class="sec-h"><button type="button" class="sec-toggle" aria-expanded="true" aria-controls="sobre-body"><span data-t="navAbout">Sobre</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="sobre-body">
-  <p class="about" data-t="about1">Profissional de dados com mais de cinco anos de experiência em Business Intelligence, engenharia e arquitetura de dados, com formação em Estatística.</p>
-  <p class="about" data-t="about2">Atuo com ferramentas de ponta desde o estágio inicial em ingestão, tratamento e estruturação de dados, até o desenvolvimento de indicadores e métricas; se posicionando como a interface entre as áreas de negócio a fim de transformar dados e suas regras de negócio em informação confiável para a gestão.</p>
+  <div class="about-wrap">
+    <figure class="portrait"><img src="photo.jpg" width="288" height="288" alt="Pedro França Anacleto" loading="lazy" decoding="async"></figure>
+    <div>
+      <p class="about" data-t="about1">Eu tinha 19 anos e estava no meu segundo emprego. No centro de tudo havia uma planilha de Excel gigante, onde vivia a informação de uma diretoria inteira de cotações e compras pendentes. Eu pegava uma folha de sulfite e desenhava gráficos à mão com aqueles números, tentando resumi-los de algum jeito, à procura de um sinal de que ali existia algo além das linhas e colunas que eu enxergava.</p>
+      <p class="about" data-t="about2">Aos 24 anos, vi o projeto de um colega que fazia parte de um grupo de Economia Austríaca e percebi, ali mesmo, que era exatamente aquilo que eu buscava havia cinco anos. Era a Estatística, e foi paixão à primeira vista: no mesmo ano, entrei no bacharelado.</p>
+      <p class="about" data-t="about3">Desde então, trabalhei em projetos que passam por diferentes camadas da área de dados e tive o privilégio de entender de perto o negócio de vários segmentos do mercado.</p>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -334,8 +346,9 @@ section>.sec-h,section>.sec-body{grid-column:1}
       tier2Note: 'Certificados de conclusão que comprovam conhecimento aplicado em ferramentas e fundamentos da área.',
       certCrit: 'Critério de classificação: emissor oficial da tecnologia, avaliação obrigatória com nota de corte e credencial verificável por identificador único.',
       verify: 'Verificar credencial', verifyAria: 'Verificar credencial: ', items1: 'credenciais', items2: 'certificados',
-      about1: 'Profissional de dados com mais de cinco anos de experiência em Business Intelligence, engenharia e arquitetura de dados, com formação em Estatística.',
-      about2: 'Atuo com ferramentas de ponta desde o estágio inicial em ingestão, tratamento e estruturação de dados, até o desenvolvimento de indicadores e métricas; se posicionando como a interface entre as áreas de negócio a fim de transformar dados e suas regras de negócio em informação confiável para a gestão.',
+      about1: 'Eu tinha 19 anos e estava no meu segundo emprego. No centro de tudo havia uma planilha de Excel gigante, onde vivia a informação de uma diretoria inteira de cotações e compras pendentes. Eu pegava uma folha de sulfite e desenhava gráficos à mão com aqueles números, tentando resumi-los de algum jeito, à procura de um sinal de que ali existia algo além das linhas e colunas que eu enxergava.',
+      about2: 'Aos 24 anos, vi o projeto de um colega que fazia parte de um grupo de Economia Austríaca e percebi, ali mesmo, que era exatamente aquilo que eu buscava havia cinco anos. Era a Estatística, e foi paixão à primeira vista: no mesmo ano, entrei no bacharelado.',
+      about3: 'Desde então, trabalhei em projetos que passam por diferentes camadas da área de dados e tive o privilégio de entender de perto o negócio de vários segmentos do mercado.',
       skillsNote: 'Organizadas do geral ao específico: cada categoria se divide em subcategorias, e cada uma reúne as ferramentas, linguagens ou práticas que pertencem a ela.',
       projNote: 'Estudos de caso com código, modelo de dados e decisões técnicas publicados no GitHub.',
       empty: 'Os primeiros estudos de caso serão publicados aqui.',
@@ -359,8 +372,9 @@ section>.sec-h,section>.sec-body{grid-column:1}
       tier2Note: 'Certificates of completion that attest to applied knowledge of tools and domain fundamentals.',
       certCrit: 'Classification criteria: official technology issuer, mandatory assessment with a passing score, and a credential verifiable through a unique ID.',
       verify: 'Verify credential', verifyAria: 'Verify credential: ', items1: 'credentials', items2: 'certificates',
-      about1: 'Data professional with over five years of experience in Business Intelligence, data engineering and data architecture, with a degree in Statistics.',
-      about2: 'I work with industry-leading tools across the whole data lifecycle, from ingestion, cleansing and structuring to the development of indicators and metrics, acting as the bridge to business teams to turn data and its business rules into reliable information for management.',
+      about1: 'I was 19, at my second job. At the center of it all sat a giant Excel spreadsheet that held the information for a whole department of quotes and pending purchases. I\'d grab a sheet of printer paper and sketch charts of those numbers by hand, trying to boil them down somehow, looking for a sign that there was something more there than the rows and columns in front of me.',
+      about2: 'At 24, I came across a project by a colleague from an Austrian Economics group and realized, right then, that it was exactly what I had spent five years looking for. It was statistics, and it was love at first sight: that same year, I enrolled in a bachelor\'s degree in Statistics.',
+      about3: 'Since then, I\'ve worked on projects that span different layers of the data field, and I\'ve had the privilege of getting to know, up close, how businesses in many different industries work.',
       skillsNote: 'Organized from general to specific: each category splits into subcategories, and each subcategory groups the tools, languages or practices that belong to it.',
       projNote: 'Case studies with code, data model and technical decisions published on GitHub.',
       empty: 'The first case studies will be published here.',
@@ -489,6 +503,9 @@ section>.sec-h,section>.sec-body{grid-column:1}
        {href:'projects/telco/docs/architecture.drawio.svg',
         pt:['Diagrama de arquitetura', 'O fluxo completo da solução, do Hugging Face ao Power BI, editável no draw.io.'],
         en:['Architecture diagram', 'The complete solution flow, from Hugging Face to Power BI, editable in draw.io.']},
+       {href:'projects/telco/docs/star-schema.drawio.svg',
+        pt:['Modelo estrela', 'As seis tabelas do modelo semântico, com chaves, colunas, tipos e a direção dos filtros entre elas.'],
+        en:['Star schema', 'The six tables of the semantic model, with keys, columns, types and how filters flow between them.']},
        {href:GH + 'blob/main/projects/telco/docs/kpi-catalog.md',
         pt:['Dicionário de KPIs', 'As 18 métricas com ID, definição, fórmula, unidade e linhagem, prontas para o glossário do Purview e o catálogo do Fabric.'],
         en:['KPI dictionary', 'All 18 metrics with ID, definition, formula, unit and lineage, ready for the Purview glossary and the Fabric catalog.']}

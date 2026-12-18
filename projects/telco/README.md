@@ -48,8 +48,15 @@ telco/
 ├── churn_report_pt-BR.Report/    pt-BR report, generated: do not edit by hand
 ├── tools/kpi_catalog.js validates the measures and rebuilds the KPI catalog
 ├── tools/build_ptbr_report.js    rebuilds the pt-BR report from the English one
-└── docs/                architecture diagram, DAX standard, KPI catalog
+├── tools/star_schema.js          redraws the star schema diagram from the model
+└── docs/                architecture and star schema diagrams, DAX standard, KPI catalog
 ```
+
+## Data model
+
+![Star schema](docs/star-schema.drawio.svg)
+
+One fact table at customer grain and five dimensions, each keyed by an xxHash64 of its attributes. Every dimension filters the fact one way, except customer: a one-to-one relationship that filters both ways. `node tools/star_schema.js` redraws the diagram from the model (`--check` reports whether it is current); like the architecture diagram, it opens as an editable diagram in draw.io.
 
 ## Metrics
 
