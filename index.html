@@ -508,7 +508,10 @@ section>.sec-h,section>.sec-body{grid-column:1}
         en:['Star schema', 'The six tables of the semantic model, with keys, columns, types and how filters flow between them.']},
        {href:GH + 'blob/main/projects/telco/docs/kpi-catalog.md',
         pt:['Dicionário de KPIs', 'As 18 métricas com ID, definição, fórmula, unidade e linhagem, prontas para o glossário do Purview e o catálogo do Fabric.'],
-        en:['KPI dictionary', 'All 18 metrics with ID, definition, formula, unit and lineage, ready for the Purview glossary and the Fabric catalog.']}
+        en:['KPI dictionary', 'All 18 metrics with ID, definition, formula, unit and lineage, ready for the Purview glossary and the Fabric catalog.']},
+       {href:GH + 'blob/main/projects/telco/docs/decision-log.md',
+        pt:['Registro de decisões', 'As 14 decisões que moldaram o projeto, da ingestão à publicação, com o motivo de cada uma.'],
+        en:['Decision log', 'The 14 decisions that shaped the project, from ingestion to publishing, and the reason for each.']}
      ],
      pt:{title:'Churn de clientes em telecom', summary:'Análise de churn sobre um conjunto de dados público de telecom, do arquivo bruto ao relatório pronto para decisão. Um pipeline no Microsoft Fabric ingere os dados, notebooks PySpark os organizam em um modelo estrela com validações que barram dados ruins antes da gravação, e cada uma das 18 métricas DAX tem uma única definição, catalogada para governança. Um só modelo semântico alimenta o relatório em Power BI em português e inglês: quem saiu, por quê e quem reter primeiro.',
          diagramAlt:'Fluxo do projeto: o pipeline do Fabric copia os arquivos do Hugging Face para a camada bronze do lakehouse; notebooks PySpark geram as camadas prata e ouro (modelo estrela); o modelo semântico importa a camada ouro do OneLake e alimenta o relatório Power BI.'},

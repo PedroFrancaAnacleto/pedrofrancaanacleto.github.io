@@ -33,6 +33,7 @@ Column names and values keep the source's original language (English). The noteb
 - **Metric governance:** every DAX measure has one definition, a business description and a taxonomy, checked by a script and published as a [KPI catalog](docs/kpi-catalog.md).
 - **Version control:** the report and model are stored as text (PBIP: PBIR and TMDL), so every change shows up as a readable diff in Git.
 - **Storytelling:** each report page answers one executive question, with a headline that states the finding.
+- **Decisions on record:** the [decision log](docs/decision-log.md) lists the 14 choices behind the project, from the quality gates to the public embed, and why each was made.
 - **Localization:** one model serves an English and a Brazilian Portuguese report, with translated field names, category values and text (see [Languages](#languages)).
 
 ## Repository layout
@@ -49,7 +50,7 @@ telco/
 ├── tools/kpi_catalog.js validates the measures and rebuilds the KPI catalog
 ├── tools/build_ptbr_report.js    rebuilds the pt-BR report from the English one
 ├── tools/star_schema.js          redraws the star schema diagram from the model
-└── docs/                architecture and star schema diagrams, DAX standard, KPI catalog
+└── docs/                architecture and star schema diagrams, DAX standard, KPI catalog, decision log
 ```
 
 ## Data model
@@ -66,7 +67,7 @@ Every measure follows one [DAX measure standard](docs/dax-measure-standard.md), 
 
 The report is published in English and Brazilian Portuguese. Power BI's Publish to web, which embeds a report on a public page without sign-in, does not support multiple-language reports, so each language is its own report on the same semantic model:
 
-- **Field names:** the model has a `pt-BR` culture that translates table, column and measure names, descriptions and display folders. Signed-in users of the Power BI service whose language is Portuguese see these names in the field list and in Copilot.
+- **Field names:** the model has a `pt-BR` culture that translates table, column and measure names, descriptions and display folders. Signed-in users of the Power BI service whose language is Portuguese see these names in the field list.
 - **Category values:** six columns (contract, payment method, offer, internet type, churn category and churn reason) have a `(pt-BR)` twin in the `pt-BR` display folder, calculated from the English value.
 - **Report text:** `node tools/build_ptbr_report.js` copies the English report into `churn_report_pt-BR.Report`, translates page names, titles, subtitles, textboxes and alt text from [`tools/report-text.pt-BR.json`](tools/report-text.pt-BR.json), binds the visuals to the `(pt-BR)` columns and renames every field for the visual. It stops if any text has no translation. Run it after every change to the English report; `--check` reports whether the pt-BR report is current, and `--publish-copy` writes a copy bound live to the published model, outside the repository, to publish the pt-BR report without a second model.
 
