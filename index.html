@@ -109,6 +109,11 @@ h2{font-size:var(--t-h2);letter-spacing:-.006em}
 .portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .about{font-size:var(--t-lead);max-width:62ch;line-height:1.7}
 .about+.about{margin-top:16px}
+/* o curta CONTAGEM, depois da história */
+.film{margin:28px 0 0;max-width:62ch}
+.film-frame{margin-top:16px;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#05070d}
+.film-frame iframe{display:block;width:100%;height:100%;border:0}
+.film figcaption{margin-top:10px;font:var(--t-fine)/1.5 var(--sans);color:var(--soft)}
 
 /* seções recolhíveis */
 .sec-toggle{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;cursor:pointer;font:inherit;color:inherit;border-radius:4px}
@@ -312,6 +317,11 @@ section>.sec-h,section>.sec-body{grid-column:1}
       <p class="about" data-t="about1">Eu tinha 19 anos e estava no meu segundo emprego. No centro de tudo havia uma planilha de Excel gigante, onde vivia a informação de uma diretoria inteira de cotações e compras pendentes. Eu pegava uma folha de sulfite e desenhava gráficos à mão com aqueles números, tentando resumi-los de algum jeito, à procura de um sinal de que ali existia algo além das linhas e colunas que eu enxergava.</p>
       <p class="about" data-t="about2">Aos 24 anos, vi o projeto de um colega que fazia parte de um grupo de Economia Austríaca e percebi, ali mesmo, que era exatamente aquilo que eu buscava havia cinco anos. Era a Estatística, e foi paixão à primeira vista: no mesmo ano, entrei no bacharelado.</p>
       <p class="about" data-t="about3">Desde então, trabalhei em projetos que passam por diferentes camadas da área de dados e tive o privilégio de entender de perto o negócio de vários segmentos do mercado.</p>
+      <figure class="film">
+        <p class="about" data-t="about4">Essa história também cabe em pouco mais de um minuto. CONTAGEM é uma animação em pixel art que rebobina dos agentes de IA de hoje até um censo de 1749, para lembrar que todo dado começa em uma pessoa.</p>
+        <div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/xag9WCRotjA" title="CONTAGEM, animação em pixel art" data-t-title="filmTitle" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <figcaption data-t="filmCap">CONTAGEM · pixel art e narração, 1min14s</figcaption>
+      </figure>
     </div>
   </div>
   </div>
@@ -349,6 +359,8 @@ section>.sec-h,section>.sec-body{grid-column:1}
       about1: 'Eu tinha 19 anos e estava no meu segundo emprego. No centro de tudo havia uma planilha de Excel gigante, onde vivia a informação de uma diretoria inteira de cotações e compras pendentes. Eu pegava uma folha de sulfite e desenhava gráficos à mão com aqueles números, tentando resumi-los de algum jeito, à procura de um sinal de que ali existia algo além das linhas e colunas que eu enxergava.',
       about2: 'Aos 24 anos, vi o projeto de um colega que fazia parte de um grupo de Economia Austríaca e percebi, ali mesmo, que era exatamente aquilo que eu buscava havia cinco anos. Era a Estatística, e foi paixão à primeira vista: no mesmo ano, entrei no bacharelado.',
       about3: 'Desde então, trabalhei em projetos que passam por diferentes camadas da área de dados e tive o privilégio de entender de perto o negócio de vários segmentos do mercado.',
+      about4: 'Essa história também cabe em pouco mais de um minuto. CONTAGEM é uma animação em pixel art que rebobina dos agentes de IA de hoje até um censo de 1749, para lembrar que todo dado começa em uma pessoa.',
+      filmTitle: 'CONTAGEM, animação em pixel art', filmCap: 'CONTAGEM · pixel art e narração, 1min14s',
       skillsNote: 'Organizadas do geral ao específico: cada categoria se divide em subcategorias, e cada uma reúne as ferramentas, linguagens ou práticas que pertencem a ela.',
       projNote: 'Estudos de caso com código, modelo de dados e decisões técnicas publicados no GitHub.',
       empty: 'Os primeiros estudos de caso serão publicados aqui.',
@@ -375,6 +387,8 @@ section>.sec-h,section>.sec-body{grid-column:1}
       about1: 'I was 19, at my second job. At the center of it all sat a giant Excel spreadsheet that held the information for a whole department of quotes and pending purchases. I\'d grab a sheet of printer paper and sketch charts of those numbers by hand, trying to boil them down somehow, looking for a sign that there was something more there than the rows and columns in front of me.',
       about2: 'At 24, I came across a project by a colleague from an Austrian Economics group and realized, right then, that it was exactly what I had spent five years looking for. It was statistics, and it was love at first sight: that same year, I enrolled in a bachelor\'s degree in Statistics.',
       about3: 'Since then, I\'ve worked on projects that span different layers of the data field, and I\'ve had the privilege of getting to know, up close, how businesses in many different industries work.',
+      about4: 'This story also fits in just over a minute. CONTAGEM (“counting”) is a pixel-art animation that rewinds from today\'s AI agents to a 1749 census, as a reminder that every data point starts with a person.',
+      filmTitle: 'CONTAGEM, a pixel-art animation', filmCap: 'CONTAGEM · pixel art and narration in Portuguese, 1:14',
       skillsNote: 'Organized from general to specific: each category splits into subcategories, and each subcategory groups the tools, languages or practices that belong to it.',
       projNote: 'Case studies with code, data model and technical decisions published on GitHub.',
       empty: 'The first case studies will be published here.',
@@ -567,6 +581,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
     document.querySelector('meta[name=description]').content = T.metaDesc;
     document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = T[el.dataset.t]; });
     document.querySelectorAll('[data-t-label]').forEach(el => { el.setAttribute('aria-label', T[el.dataset.tLabel]); });
+    document.querySelectorAll('[data-t-title]').forEach(el => { el.setAttribute('title', T[el.dataset.tTitle]); });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === L)));
 
     let n = 0;
