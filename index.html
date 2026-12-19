@@ -371,7 +371,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
       projNote: 'Estudos de caso com código, modelo de dados e decisões técnicas, e implantações apresentadas em vídeo.',
       empty: 'Os primeiros estudos de caso serão publicados aqui.',
       caseStudy: 'Estudo de caso', repo: 'Repositório',
-      artifacts: 'Artefatos do projeto', diagramCap: 'Fluxo da solução, do Hugging Face ao Power BI. Clique para ver em tamanho real.',
+      artifacts: 'Artefatos do projeto',
       reportOpen: 'Ver relatório interativo', reportHide: 'Ocultar relatório', reportNew: 'Abrir em nova aba', reportTitle: 'Relatório interativo no Power BI', videoOpen: 'Abrir no YouTube',
       role: 'Liderança técnica de dados, generalista de dados, engenheiro de IA e estatístico',
       lead: 'Elaboro soluções de dados ponta a ponta para transformar dados brutos em decisões informadas.',
@@ -399,7 +399,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
       projNote: 'Case studies with code, data models and technical decisions, and rollouts presented on video.',
       empty: 'The first case studies will be published here.',
       caseStudy: 'Case study', repo: 'Repository',
-      artifacts: 'Project artifacts', diagramCap: 'Solution flow, from Hugging Face to Power BI. Select to view full size.',
+      artifacts: 'Project artifacts',
       reportOpen: 'View interactive report', reportHide: 'Hide report', reportNew: 'Open in a new tab', reportTitle: 'Interactive report in Power BI', videoOpen: 'Open on YouTube',
       role: 'Data technical lead, data generalist, AI engineer and statistician',
       lead: 'I craft end-to-end data solutions to turn raw data into informed decisions.',
@@ -509,9 +509,9 @@ section>.sec-h,section>.sec-body{grid-column:1}
   /* Projetos: adicione um objeto por projeto, com textos nos dois idiomas. Exemplo:
      {date:'2027-03', stack:'Power BI, Fabric', repo:'https://github.com/...', page:'projetos/nome.html',
       artifacts:[{href:'https://github.com/...', pt:['Nome do artefato', 'O que ele mostra.'], en:['Artifact name', 'What it shows.']}],
-      diagram:'projetos/nome/arquitetura.svg',
-      pt:{title:'Nome do projeto', summary:'O problema, o que foi construído e por que importa.', diagramAlt:'O que o diagrama mostra.'},
-      en:{title:'Project name', summary:'The problem, what was built and why it matters.', diagramAlt:'What the diagram shows.'}}
+      diagram:{src:'projetos/nome/arquitetura.svg', w:1200, h:600},
+      pt:{title:'Nome do projeto', summary:'O problema, o que foi construído e por que importa.', diagramAlt:'O que o diagrama mostra.', diagramCap:'Legenda abaixo do diagrama.'},
+      en:{title:'Project name', summary:'The problem, what was built and why it matters.', diagramAlt:'What the diagram shows.', diagramCap:'Caption under the diagram.'}}
      artifacts (só o que um visitante abre e entende sozinho, na ordem do processo) e diagram são opcionais:
      sem artifacts o cartão ocupa a largura toda.
      report (opcional) leva os links do Publish to web do Power BI, um por idioma: report:{pt:'https://app.powerbi.com/view?r=...', en:'...'}
@@ -522,7 +522,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
   const GH = 'https://github.com/pedrofrancaanacleto/pedrofrancaanacleto.github.io/';
   const projects = [
     {date:'2026-12', stack:'Microsoft Fabric, Azure Data Factory Pipelines, Lakehouse, Parquet, Delta Lake, PySpark, Power Query (M), Microsoft Power BI, DAX, Microsoft Purview', page:GH + 'tree/main/projects/telco',
-     diagram:'projects/telco/docs/architecture.drawio.svg',
+     diagram:{src:'projects/telco/docs/architecture.drawio.svg', w:1480, h:380},
      report:{pt:'https://app.powerbi.com/view?r=eyJrIjoiOWEwMDQ2NDQtNTUzNy00MjI1LWIwM2EtMmVkYTAwNzZmOTExIiwidCI6ImE1N2JhMzZjLTEyYjMtNGZiZS1iZDE3LWYwOGJkMWEyOThhNSJ9',
              en:'https://app.powerbi.com/view?r=eyJrIjoiNDA3YmQ4YjYtOTc1OS00NmIwLWEwMDEtZThlZGMyMzk5OWJlIiwidCI6ImE1N2JhMzZjLTEyYjMtNGZiZS1iZDE3LWYwOGJkMWEyOThhNSJ9'},
      artifacts:[
@@ -540,16 +540,28 @@ section>.sec-h,section>.sec-body{grid-column:1}
         en:['Decision log', 'The 14 decisions that shaped the project, from ingestion to publishing, and the reason for each.']}
      ],
      pt:{title:'Análise de churn ponta a ponta no Microsoft Fabric', summary:'Análise de churn sobre um conjunto de dados público de telecom, do arquivo bruto ao relatório pronto para decisão. Um pipeline no Microsoft Fabric ingere os dados, notebooks PySpark os organizam em um modelo estrela com validações que barram dados ruins antes da gravação, e cada uma das 18 métricas DAX tem uma única definição, catalogada para governança. Um só modelo semântico alimenta o relatório em Power BI em português e inglês: quem saiu, por quê e quem reter primeiro.',
-         diagramAlt:'Fluxo do projeto: o pipeline do Fabric copia os arquivos do Hugging Face para a camada bronze do lakehouse; notebooks PySpark geram as camadas prata e ouro (modelo estrela); o modelo semântico importa a camada ouro do OneLake e alimenta o relatório Power BI.'},
+         diagramAlt:'Fluxo do projeto: o pipeline do Fabric copia os arquivos do Hugging Face para a camada bronze do lakehouse; notebooks PySpark geram as camadas prata e ouro (modelo estrela); o modelo semântico importa a camada ouro do OneLake e alimenta o relatório Power BI.',
+         diagramCap:'Fluxo da solução, do Hugging Face ao Power BI. Clique para ver em tamanho real.'},
      en:{title:'End-to-end churn analytics on Microsoft Fabric', summary:'Churn analysis on a public telecom dataset, taken from raw files to a decision-ready report. A Microsoft Fabric pipeline ingests the data, PySpark notebooks shape it into a star schema behind quality gates that stop bad data before it lands, and each of the 18 DAX metrics is defined once and catalogued for governance. One semantic model serves the Power BI report in English and Portuguese: who left, why, and which customers to retain first.',
-         diagramAlt:'Project flow: a Fabric pipeline copies the Hugging Face files into the lakehouse bronze layer; PySpark notebooks build the silver and gold layers (star schema); the semantic model imports the gold layer from OneLake and feeds the Power BI report.'}},
-    {date:'2023-07', video:'5haUI_Hu1CE',
+         diagramAlt:'Project flow: a Fabric pipeline copies the Hugging Face files into the lakehouse bronze layer; PySpark notebooks build the silver and gold layers (star schema); the semantic model imports the gold layer from OneLake and feeds the Power BI report.',
+         diagramCap:'Solution flow, from Hugging Face to Power BI. Select to view full size.'}},
+    {date:'2023-07', page:GH + 'tree/main/projects/redmine', video:'5haUI_Hu1CE',
+     diagram:{src:'projects/redmine/docs/architecture.drawio.svg', w:1640, h:1190},
+     artifacts:[
+       {href:'projects/redmine/docs/architecture.drawio.svg',
+        pt:['Diagrama de arquitetura', 'O servidor Windows Server 2022, o endereço legível, as notificações por e-mail via Microsoft 365 e os 12 passos da implantação.'],
+        en:['Architecture diagram', 'The Windows Server 2022 host, the readable address, email notifications through Microsoft 365 and the 12 rollout steps.']}
+     ],
      stack:{pt:'Redmine, Ruby, draw.io, Alfabetização em Dados, Cultura de Dados, Melhoria Contínua, Gestão de Demandas',
             en:'Redmine, Ruby, draw.io, Data Literacy, Data Culture, Continuous Improvement, Demand Management'},
      pt:{title:'Gestão de demandas de BI com Redmine', summary:'Implantação do Redmine como canal único de demandas da área de Business Intelligence, adotado por toda a empresa. Novas funcionalidades em dashboards, automações de fluxos de dados, correções e erros passam a ser registrados como chamados, cada um classificado como Defeito, Funcionalidade, Suporte ou Épico. No vídeo, apresento como identificar o tipo certo, abrir um chamado completo e acompanhar o andamento da demanda na plataforma. Mostro também a wiki como base de conhecimento compartilhada, em que as áreas registram lições aprendidas e alinham regras de negócio, e como centralizar o atendimento eleva a qualidade do serviço e amadurece a cultura de dados da empresa.',
-         videoTitle:'Vídeo: implantação do Redmine para a gestão de demandas de BI', videoCap:'Vídeo de 12 minutos no YouTube.'},
+         videoTitle:'Vídeo: implantação do Redmine para a gestão de demandas de BI', videoCap:'Vídeo de 12 minutos no YouTube.',
+         diagramAlt:'Arquitetura da implantação do Redmine: as máquinas dos usuários resolvem um nome legível pelo arquivo hosts e acessam o servidor Rails no Windows Server 2022; o Redmine grava os dados no PostgreSQL e envia as notificações pelo SMTP do Microsoft 365, a partir de uma caixa de e-mail dedicada, até os membros de cada chamado.',
+         diagramCap:'Arquitetura da implantação: servidor, endereço legível, notificações por e-mail e os 12 passos de configuração. Clique para ver em tamanho real.'},
      en:{title:'BI demand management with Redmine', summary:'A company-wide rollout of Redmine as the single intake channel for the Business Intelligence team. Dashboard features, data automation flows, fixes and errors are all logged as tickets, each classified as a Bug, Feature, Support or Epic. In the video, I walk through choosing the right type, writing a complete ticket and tracking its progress on the platform. I also present the wiki as a shared knowledge base where departments record lessons learned and align business rules, and show how centralizing requests raises service quality and matures the company\'s data culture.',
-         videoTitle:'Video: rolling out Redmine for BI demand management', videoCap:'12-minute video on YouTube, in Portuguese.'}}
+         videoTitle:'Video: rolling out Redmine for BI demand management', videoCap:'12-minute video on YouTube, in Portuguese.',
+         diagramAlt:'Redmine rollout architecture: users\' machines resolve a readable name through the hosts file and reach the Rails server on Windows Server 2022; Redmine stores its data in PostgreSQL and sends notifications through Microsoft 365 SMTP, from a dedicated mailbox, to the members of each ticket.',
+         diagramCap:'Rollout architecture: host, readable address, email notifications and the 12 setup steps. Select to view full size.'}}
   ];
 
   const tr = (v, L) => typeof v === 'string' ? v : v[L];
@@ -641,7 +653,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
               ${links ? `<div class="links">${links}</div>` : ''}
             </div>
             ${p.artifacts ? `<aside class="artifacts" aria-labelledby="art-${i}"><h4 id="art-${i}">${T.artifacts}</h4><ul>${p.artifacts.map(a => { const [name, note] = a[L] || a.pt; return `<li><a href="${esc(a.href)}">${esc(name)}</a><p>${esc(note)}</p></li>`; }).join('')}</ul></aside>` : ''}
-            ${p.diagram ? `<figure class="diagram"><a href="${esc(p.diagram)}" target="_blank" rel="noopener"><img src="${esc(p.diagram)}" width="1480" height="380" alt="${esc(x.diagramAlt || '')}"></a><figcaption>${T.diagramCap}</figcaption></figure>` : ''}
+            ${p.diagram ? `<figure class="diagram"><a href="${esc(p.diagram.src)}" target="_blank" rel="noopener"><img src="${esc(p.diagram.src)}" width="${p.diagram.w}" height="${p.diagram.h}" alt="${esc(x.diagramAlt || '')}"></a>${x.diagramCap ? `<figcaption>${esc(x.diagramCap)}</figcaption>` : ''}</figure>` : ''}
             ${p.video ? `<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(p.video)}" title="${esc(x.videoTitle || x.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>${x.videoCap ? `${esc(x.videoCap)} ` : ''}<a href="https://www.youtube.com/watch?v=${esc(p.video)}" target="_blank" rel="noopener">${T.videoOpen}</a></figcaption></figure>` : ''}
             ${p.report && openReports.has(i) ? reportPanel(i, L) : ''}
           </article>`; }).join('')}</div>`
