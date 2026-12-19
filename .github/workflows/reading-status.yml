@@ -1,20 +1,23 @@
 # Livros nas tooltips das subcategorias (hoje, "Visualização de Dados").
-# A cada 3 horas lê os widgets públicos do Goodreads (atualizações de leitura e estante "read") e, quando algo
+# A cada 30 minutos lê os widgets públicos do Goodreads (atualizações de leitura e estante "read") e, quando algo
 # muda, grava reading.json no ramo "reading-status" (um único commit, sobrescrito a cada mudança): progresso,
 # as 3 últimas atualizações com comentário de cada livro e, para os lidos, nota e resenha.
 # O site lê esse arquivo em raw.githubusercontent.com. O ramo main não recebe commits deste workflow,
 # então nada muda no seu fluxo de git add/commit/push.
+# O widget só diz o dia das atualizações, no fuso dos EUA: rodar a cada 30 minutos deixa a data no fuso de
+# Brasília precisa (o script usa o horário da execução anterior para saber quando cada atualização apareceu).
 # Para rodar na hora: aba Actions > Reading status > Run workflow.
 
 name: Reading status
 
 on:
   schedule:
-    - cron: '17 */3 * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: read # horário da execução anterior
 
 concurrency:
   group: reading-status
@@ -35,7 +38,11 @@ jobs:
 
       - name: Ler o Goodreads
         id: read
-        run: node .github/scripts/reading-status.mjs "$RUNNER_TEMP/previous.json" "$RUNNER_TEMP/reading.json"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export PREV_RUN="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow reading-status.yml --status success --limit 1 --json createdAt --jq '.[0].createdAt' 2>/dev/null || true)"
+          node .github/scripts/reading-status.mjs "$RUNNER_TEMP/previous.json" "$RUNNER_TEMP/reading.json"
 
       - name: Publicar no ramo reading-status
         if: steps.read.outputs.changed == 'true'

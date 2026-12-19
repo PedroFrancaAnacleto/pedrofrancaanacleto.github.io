@@ -527,7 +527,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
   /* Tooltips dos títulos de subcategoria (a chave é o título em português): os livros sobre o tema, em duas
      estantes, com os lidos acima dos que estou lendo. Pode ter também uma descrição (pt e en).
      Tudo o que vem do Goodreads chega sozinho: o workflow "Reading status" (.github/workflows) lê o Goodreads
-     a cada 3 horas e o site busca o resultado.
+     a cada 30 minutos e o site busca o resultado.
      - Lendo agora: progresso e as 3 últimas atualizações com comentário, da mais nova para a mais antiga.
        "progress" aqui só aparece se a leitura do Goodreads falhar;
      - Lidos: quando o livro passa para a estante "read" no Goodreads, sobe para "Lidos" com a nota e a resenha
@@ -871,7 +871,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
   }));
   render(lang);
 
-  /* Livros das tooltips: o workflow "Reading status" lê o Goodreads a cada 3 horas e grava reading.json no ramo
+  /* Livros das tooltips: o workflow "Reading status" lê o Goodreads a cada 30 minutos e grava reading.json no ramo
      reading-status. Se o arquivo não carregar, a tooltip fica com o que está em "heads" */
   const READING = 'https://raw.githubusercontent.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/reading-status/reading.json';
   const statusUrl = s => /^\d+$/.test(String(s)) ? 'https://www.goodreads.com/user_status/show/' + s

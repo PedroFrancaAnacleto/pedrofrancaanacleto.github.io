@@ -6,7 +6,13 @@
 // O widget de atualizações só mostra as mais recentes, então o histórico se acumula a cada execução
 // a partir do reading.json anterior. Uma atualização apagada no Goodreads também sai daqui.
 //
-// Uso: node .github/scripts/reading-status.mjs <reading.json anterior> <reading.json novo>
+// Datas: o widget só traz o dia, e no fuso do Goodreads (Pacífico, EUA), sem hora. Uma atualização feita depois
+// das 21h no Brasil cai no dia seguinte por aqui e no mesmo dia por lá. Então a data vem do horário de Brasília:
+// a atualização foi feita depois da execução anterior que não a viu (PREV_RUN, hora de início) e antes desta,
+// e dentro do dia que o widget mostra; vale o dia de Brasília que ocupa a maior parte desse intervalo.
+// A data de uma atualização já gravada não muda mais (corrigir à mão no reading.json também fica).
+//
+// Uso: [PREV_RUN=<ISO>] node .github/scripts/reading-status.mjs <reading.json anterior> <reading.json novo>
 // Sem mudança, o arquivo novo sai igual ao anterior e a saída "changed" fica false.
 // Se o widget de atualizações falhar, o script para sem apagar nada; se só a estante "read" falhar,
 // as atualizações são gravadas e o que já se sabia sobre os livros lidos fica como estava.
@@ -19,6 +25,8 @@ const UPDATES = `https://www.goodreads.com/widgets/user_update_widget?num_update
 // O Goodreads guarda a resposta da estante por widget_id: um número novo a cada execução evita uma cópia antiga
 const READ_SHELF = `https://www.goodreads.com/review/custom_widget/${USER}.read?cover_position=left&cover_size=small&num_books=100&order=d&shelf=read&show_author=1&show_cover=1&show_rating=1&show_review=1&show_tags=0&show_title=1&sort=date_read&widget_id=${Date.now()}`;
 const HEADERS = { 'User-Agent': 'portfolio-reading-status (GitHub Actions)' };
+const LOCAL_TZ = 'America/Sao_Paulo';     // o dia que aparece no site
+const WIDGET_TZ = 'America/Los_Angeles';  // o dia que o widget mostra
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
 const decode = s => s
@@ -38,6 +46,34 @@ export function isoDate(label, now = new Date()) {
   let year = m[3] ? Number(m[3]) : now.getUTCFullYear();
   if (!m[3] && Date.UTC(year, month, Number(m[2])) > now.getTime() + 2 * 864e5) year -= 1;
   return `${year}-${String(month + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}`;
+}
+
+// Fusos: a diferença de um fuso para UTC num instante, o instante da meia-noite de um dia num fuso e o dia de um instante
+const tzOffset = (t, tz) => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' })
+    .formatToParts(new Date(t)).map(x => [x.type, Number(x.value)]));
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(t / 1000) * 1000;
+};
+const midnight = (iso, tz) => {
+  const [y, m, d] = iso.split('-').map(Number), guess = Date.UTC(y, m - 1, d);
+  const t = guess - tzOffset(guess, tz);
+  return guess - tzOffset(t, tz);
+};
+const dayOf = (t, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
+const nextDay = iso => new Date(Date.parse(iso + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10);
+
+// Dia de Brasília de uma atualização: o widget diz o dia no Pacífico; ela foi feita entre "after" e "before"
+export function localDay(widgetDay, after = -Infinity, before = Infinity) {
+  const dayStart = midnight(widgetDay, WIDGET_TZ), dayEnd = midnight(nextDay(widgetDay), WIDGET_TZ);
+  let lo = Math.max(dayStart, after), hi = Math.min(dayEnd, before);
+  if (!(lo < hi)) [lo, hi] = [dayStart, dayEnd]; // horários incoerentes: fica o dia inteiro do widget
+  let best = null, most = -1;
+  for (let t = lo; t < hi;) {
+    const day = dayOf(t, LOCAL_TZ), end = Math.min(hi, midnight(nextDay(day), LOCAL_TZ));
+    if (end - t > most) [best, most] = [day, end - t];
+    t = end;
+  }
+  return best;
 }
 
 // Widget de atualizações: cada uma em <div class="update ...">. A data aparece só na primeira atualização
@@ -65,7 +101,7 @@ export function parseUpdates(html, now) {
       book,
       title: text(title),
       status: status[1],
-      date: day,
+      day, // dia no fuso do widget
       progress: Math.max(0, Math.min(100, progress)),
       ...(pages ? { page: pages[0], pages: pages[1] } : {}),
       comment: text(rest.replace(/^\s*:/, ''))
@@ -99,9 +135,10 @@ export function parseReadShelf(js) {
   return read;
 }
 
-// Junta o reading.json anterior com o que os widgets mostram agora
-export function merge(previous, { updates, shown }, readShelf) {
-  const books = {};
+// Junta o reading.json anterior com o que os widgets mostram agora.
+// prevRun: início da execução anterior bem-sucedida (ms), now: agora (ms), para datar atualizações novas.
+export function merge(previous, { updates, shown }, readShelf, { prevRun = null, now = Date.now() } = {}) {
+  const books = {}, seenBefore = latestBefore(previous);
   for (const [id, b] of Object.entries(previous.books || {})) {
     // formato antigo (um comentário por livro) vira a lista de atualizações
     const old = b.updates || (b.status ? [{ status: b.status.split('/').pop(), date: b.date || null, progress: b.progress, comment: b.comment || '' }] : []);
@@ -126,7 +163,10 @@ export function merge(previous, { updates, shown }, readShelf) {
       b.progressAt = u.status;
     }
     const known = b.updates.find(x => x.status === u.status);
-    const entry = { status: u.status, date: (known && known.date) || u.date, progress: u.progress, ...(u.pages ? { page: u.page, pages: u.pages } : {}), comment: u.comment };
+    // nova desde a execução anterior: id maior que todas as já vistas
+    const fresh = prevRun && seenBefore !== null && BigInt(u.status) > seenBefore;
+    const date = (known && known.date) || (u.day && localDay(u.day, fresh ? prevRun : -Infinity, now)) || null;
+    const entry = { status: u.status, date, progress: u.progress, ...(u.pages ? { page: u.page, pages: u.pages } : {}), comment: u.comment };
     b.updates = [entry, ...b.updates.filter(x => x.status !== u.status)];
   }
   for (const b of Object.values(books)) {
@@ -149,6 +189,14 @@ export function merge(previous, { updates, shown }, readShelf) {
   return Object.fromEntries(Object.keys(books).sort().map(id => [id, canon(books[id])]));
 }
 
+// maior id de status já visto (gravado em "latest"; em arquivos antigos, a maior id guardada)
+export function latestBefore(previous) {
+  if (previous.latest) return BigInt(previous.latest);
+  const ids = Object.values(previous.books || {}).flatMap(b => [b.progressAt, ...(b.updates || []).map(u => u.status), b.status])
+    .filter(Boolean).map(s => BigInt(String(s).split('/').pop()));
+  return ids.length ? ids.reduce((a, b) => (a > b ? a : b)) : null;
+}
+
 async function get(url) {
   const res = await fetch(url, { headers: HEADERS });
   if (!res.ok) throw new Error(`Goodreads respondeu ${res.status} em ${url.split('?')[0]}.`);
@@ -168,11 +216,15 @@ async function main([prevPath, outPath]) {
   } catch (e) {
     console.log(`::warning::Estante "read" não lida: ${e.message}`);
   }
-  const books = merge(previous, feed, readShelf);
-  const changed = JSON.stringify(books) !== JSON.stringify(previous.books) || previous.version !== 2;
-  const out = changed ? { version: 2, updated: new Date().toISOString(), books } : previous;
+  const prevRun = Date.parse(process.env.PREV_RUN || '') || null;
+  const books = merge(previous, feed, readShelf, { prevRun });
+  const seen = [latestBefore(previous), ...feed.shown.map(BigInt)].filter(x => x !== null);
+  const latest = seen.length ? String(seen.reduce((a, b) => (a > b ? a : b))) : undefined;
+  const changed = JSON.stringify(books) !== JSON.stringify(previous.books) || latest !== previous.latest || previous.version !== 2;
+  const out = changed ? { version: 2, updated: new Date().toISOString(), latest, books } : previous;
   writeFileSync(outPath, JSON.stringify(out, null, 2) + '\n');
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);
+  console.log(`Execução anterior: ${prevRun ? new Date(prevRun).toISOString() : 'desconhecida'}.`);
   console.log(`${feed.updates.length} atualização(ões) de leitura, ${readShelf ? Object.keys(readShelf).length : '?'} livro(s) na estante "read"; ${changed ? 'reading.json mudou' : 'sem mudanças'}.`);
 }
 
