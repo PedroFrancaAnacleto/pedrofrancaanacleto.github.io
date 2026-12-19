@@ -150,29 +150,40 @@ h2{font-size:var(--t-h2);letter-spacing:-.006em}
 .head-btn svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .head-btn:hover,.head-btn[aria-expanded=true]{color:var(--ink);text-decoration-style:solid;text-decoration-color:var(--acc)}
 .head-btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.pop{--acc-on:light-dark(#8bbd9f,#3f6b52);--soft-on:color-mix(in srgb,var(--bg) 72%,var(--ink));position:absolute;left:0;bottom:calc(100% + 8px);z-index:11;width:max-content;max-width:min(360px,calc(100vw - 64px));padding:12px 14px;border-radius:6px;background:var(--ink);color:var(--bg);font:var(--t-fine)/1.5 var(--sans);box-shadow:0 4px 14px rgb(0 0 0/.18);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s}
+.pop{--acc-on:light-dark(#8bbd9f,#3f6b52);--soft-on:color-mix(in srgb,var(--bg) 72%,var(--ink));--rule-on:color-mix(in srgb,var(--bg) 22%,transparent);--dx:0px;position:absolute;left:0;bottom:calc(100% + 8px);z-index:11;width:max-content;max-width:min(400px,calc(100vw - 32px));margin-left:var(--dx);border-radius:6px;background:var(--ink);color:var(--bg);font:var(--t-fine)/1.5 var(--sans);box-shadow:0 4px 14px rgb(0 0 0/.18);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s}
+/* conteúdo longo rola dentro da tooltip; a seta e a ponte para o ponteiro ficam fora da área que rola */
+.pop-body{max-height:min(64vh,560px);overflow-y:auto;overscroll-behavior:contain;padding:12px 14px;border-radius:inherit;scrollbar-width:thin;scrollbar-color:var(--soft-on) transparent}
+.pop-body>*+*{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule-on)}
 .pop::before{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
-.pop::after{content:"";position:absolute;top:100%;left:14px;border:6px solid transparent;border-top-color:var(--ink)}
+.pop::after{content:"";position:absolute;top:100%;left:calc(14px - var(--dx));border:6px solid transparent;border-top-color:var(--ink)}
 .head.below .pop{bottom:auto;top:calc(100% + 8px);transform:translateY(-4px)}
 .head.below .pop::before{top:auto;bottom:100%}
 .head.below .pop::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--ink)}
 .head.open .pop{opacity:1;visibility:visible;transform:none}
-.book{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
-.pop>.book:first-child{margin-top:0;padding-top:0;border-top:0}
-.book-state,.book-by{color:var(--soft-on)}
-.book a{display:inline-block;margin-top:2px;color:var(--bg);font:italic 400 var(--t-ui)/1.35 var(--serif);text-decoration:underline;text-decoration-color:var(--acc-on);text-underline-offset:3px}
+/* estantes: os lidos ficam acima dos que estou lendo */
+.shelf-label,.book-by,.book-meta,.updates-label,.update-meta{color:var(--soft-on)}
+.book{margin-top:4px}
+.book+.book{margin-top:14px}
+.book-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.book a{color:var(--bg);text-decoration:underline;text-underline-offset:3px}
+.book-head>a,.book>a{display:inline-block;font:italic 400 var(--t-ui)/1.35 var(--serif);text-decoration-color:var(--acc-on)}
 .book a cite{font-style:inherit}
-.book a:hover{text-decoration-thickness:2px}
-.book a:focus-visible{outline:2px solid var(--acc-on);outline-offset:2px}
+.book-head>a:hover,.book>a:hover{text-decoration-thickness:2px}
+.pop a:focus-visible{outline:2px solid var(--acc-on);outline-offset:2px}
+.stars{display:inline-flex;gap:2px;flex:none}
+.stars svg{width:11px;height:11px;fill:var(--rule-on)}
+.stars svg.on{fill:var(--acc-on)}
 .book-progress{display:flex;align-items:center;gap:10px;margin-top:8px;font-variant-numeric:tabular-nums}
-.book-progress .bar{flex:1;min-width:96px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--bg) 22%,transparent);overflow:hidden}
+.book-progress .bar{flex:1;min-width:96px;height:4px;border-radius:2px;background:var(--rule-on);overflow:hidden}
 .book-progress .bar span{display:block;width:var(--p);height:100%;border-radius:2px;background:var(--acc-on)}
-/* a última atualização de leitura, nas minhas palavras, em serifa como a prosa do site */
-.book-note{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
-.book-note .book-state a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc-on) 70%,transparent);text-underline-offset:3px}
-.book-note .book-state a:hover{color:var(--bg);text-decoration-color:var(--acc-on)}
-.book-note .book-state a:focus-visible{outline:2px solid var(--acc-on);outline-offset:2px}
-.book-note blockquote{margin:6px 0 0;font:400 var(--t-meta)/1.55 var(--serif);color:var(--bg)}
+/* atualizações de leitura e resenha, nas minhas palavras, em serifa como a prosa do site */
+.updates-label{margin-top:12px}
+.updates{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
+.update-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.update-meta a{color:inherit;text-decoration-color:color-mix(in srgb,var(--acc-on) 70%,transparent)}
+.update-meta a:hover{color:var(--bg);text-decoration-color:var(--acc-on)}
+.pop blockquote{margin:4px 0 0;font:400 var(--t-meta)/1.55 var(--serif);color:var(--bg)}
+.book-meta+blockquote,.book-by+blockquote{margin-top:6px}
 
 /* projetos: estudo de caso em cartão, com o resultado verificado à direita */
 .projects{margin-top:24px;display:grid;gap:18px}
@@ -403,7 +414,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
       caseStudy: 'Estudo de caso', repo: 'Repositório',
       artifacts: 'Artefatos do projeto',
       reportOpen: 'Ver relatório interativo', reportHide: 'Ocultar relatório', reportNew: 'Abrir em nova aba', reportTitle: 'Relatório interativo no Power BI', videoOpen: 'Abrir no YouTube',
-      bookNow: 'Lendo agora', bookDone: 'Lido em', bookRead: 'lido', bookNote: 'Última atualização em',
+      bookNow: 'Lendo agora', shelfRead: 'Lidos', bookDone: 'Lido em', bookRead: 'lido', updatesOne: 'Última atualização', updatesMany: 'Últimas atualizações', viewUpdate: 'Ver no Goodreads', rated: 'Nota {n} de 5',
       role: 'Liderança técnica de dados, generalista de dados, engenheiro de IA e estatístico',
       lead: 'Elaboro soluções de dados ponta a ponta para transformar dados brutos em decisões informadas.',
       treeCap: 'Competências por categoria: cada ponto é uma ferramenta, linguagem ou prática. Selecione um ramo para ver os detalhes.',
@@ -432,7 +443,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
       caseStudy: 'Case study', repo: 'Repository',
       artifacts: 'Project artifacts',
       reportOpen: 'View interactive report', reportHide: 'Hide report', reportNew: 'Open in a new tab', reportTitle: 'Interactive report in Power BI', videoOpen: 'Open on YouTube',
-      bookNow: 'Currently reading', bookDone: 'Finished in', bookRead: 'read', bookNote: 'Latest update on',
+      bookNow: 'Currently reading', shelfRead: 'Read', bookDone: 'Finished in', bookRead: 'read', updatesOne: 'Latest update', updatesMany: 'Latest updates', viewUpdate: 'View on Goodreads', rated: 'Rated {n} out of 5',
       role: 'Data technical lead, data generalist, AI engineer and statistician',
       lead: 'I craft end-to-end data solutions to turn raw data into informed decisions.',
       treeCap: 'Skills by category: each dot is a tool, language or practice. Select a branch to see the details.',
@@ -513,16 +524,22 @@ section>.sec-h,section>.sec-body{grid-column:1}
     'Educação e editorial':            {pt:'', en:''}
   };
 
-  /* Tooltips dos títulos de subcategoria (a chave é o título em português): o livro sobre o tema que estou lendo,
-     com o progresso e a última atualização que escrevi no Goodreads. Pode ter também uma descrição (pt e en).
-     - progresso e comentário chegam sozinhos: o workflow "Reading status" (.github/workflows) lê o Goodreads a cada
-       3 horas e o site busca o resultado. "progress" aqui só aparece se essa leitura falhar;
-     - "id" é o número do livro no link do Goodreads (book/show/<id>);
-     - terminou: preencha "done" com o mês (AAAA-MM); a tooltip passa a mostrar "Lido em <mês>";
-     - próximo livro: troque id, título, autor e link, e volte "progress" a 0 e "done" a ''. */
+  /* Tooltips dos títulos de subcategoria (a chave é o título em português): os livros sobre o tema, em duas
+     estantes, com os lidos acima dos que estou lendo. Pode ter também uma descrição (pt e en).
+     Tudo o que vem do Goodreads chega sozinho: o workflow "Reading status" (.github/workflows) lê o Goodreads
+     a cada 3 horas e o site busca o resultado.
+     - Lendo agora: progresso e as 3 últimas atualizações com comentário, da mais nova para a mais antiga.
+       "progress" aqui só aparece se a leitura do Goodreads falhar;
+     - Lidos: quando o livro passa para a estante "read" no Goodreads, sobe para "Lidos" com a nota e a resenha
+       no lugar das atualizações. O Goodreads só entrega o começo das resenhas longas: para mostrar o texto
+       inteiro, cole a resenha em "review". "done" (AAAA-MM) mostra o mês da leitura e também marca o livro como lido;
+     - novo livro: acrescente um objeto em "books" com id (o número em goodreads.com/book/show/<id>), título,
+       autor e link; para outra subcategoria, crie outra chave com o título dela em português. */
   const heads = {
     'Visualização de Dados': {
-      book: {id:'26535513', title:'Storytelling with Data', author:'Cole Nussbaumer Knaflic', url:'https://www.goodreads.com/book/show/26535513-storytelling-with-data', progress:9, done:''}
+      books: [
+        {id:'26535513', title:'Storytelling with Data', author:'Cole Nussbaumer Knaflic', url:'https://www.goodreads.com/book/show/26535513-storytelling-with-data', progress:9, done:'', review:''}
+      ]
     }
   };
 
@@ -652,25 +669,30 @@ section>.sec-h,section>.sec-body{grid-column:1}
 
   /* Título da subcategoria: com texto em "heads", vira um botão que abre a tooltip; sem texto, fica só o título */
   const bookIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5v13"/><path d="M3 5h5.5A3.5 3.5 0 0 1 12 8.5 3.5 3.5 0 0 1 15.5 5H21v13h-5.5a3.5 3.5 0 0 0-3.5 1.5A3.5 3.5 0 0 0 8.5 18H3z"/></svg>';
+  const starPath = '<path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/>';
+  const pct = v => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
+  const isRead = b => Boolean(b.done || (b.live && b.live.read));
+  const titleLink = b => `<a href="${esc(b.url)}" target="_blank" rel="noopener"><cite>${esc(b.title)}</cite></a>`;
+  function readBook(b, L) {
+    const T = ui[L], r = (b.live && b.live.read) || {}, n = r.rating || 0, review = b.review || r.review || '', cut = !b.review && r.truncated;
+    const stars = n ? `<span class="stars" role="img" aria-label="${esc(T.rated.replace('{n}', n))}">${[1, 2, 3, 4, 5].map(i => `<svg viewBox="0 0 24 24" aria-hidden="true"${i <= n ? ' class="on"' : ''}>${starPath}</svg>`).join('')}</span>` : '';
+    return `<div class="book"><div class="book-head">${titleLink(b)}${stars}</div><p class="book-by">${esc(b.author)}</p>${b.done ? `<p class="book-meta">${T.bookDone} <time datetime="${esc(b.done)}">${fmtMonth(b.done, L)}</time></p>` : ''}${review ? `<blockquote><p>“${esc(review)}${cut ? '…' : ''}”</p></blockquote>` : ''}</div>`;
+  }
+  function readingBook(b, L) {
+    const T = ui[L], live = b.live || {}, p = pct(live.progress != null ? live.progress : b.progress), ups = live.updates || [];
+    const when = u => u.date ? `<time datetime="${esc(u.date)}">${fmtDay(u.date, L)}</time>` : T.viewUpdate;
+    const list = ups.length ? `<p class="updates-label">${ups.length > 1 ? T.updatesMany : T.updatesOne}</p><ol class="updates">${ups.map(u => `<li><p class="update-meta">${u.status ? `<a href="${esc(u.status)}" target="_blank" rel="noopener">${when(u)}</a>` : when(u)}<span>${pct(u.progress)}%</span></p><blockquote><p>“${esc(u.comment)}”</p></blockquote></li>`).join('')}</ol>` : '';
+    return `<div class="book">${titleLink(b)}<p class="book-by">${esc(b.author)}</p><div class="book-progress"><span class="bar" aria-hidden="true"><span style="--p:${p}%"></span></span><span>${p}% ${T.bookRead}</span></div>${list}</div>`;
+  }
   function popHTML(h, L) {
-    const T = ui[L], text = h[L], b = h.book;
-    if (!b) return text ? `<p>${esc(text)}</p>` : '';
-    const p = Math.max(0, Math.min(100, Number(b.progress) || 0));
-    const note = b.comment ? `<div class="book-note">
-        <p class="book-state">${b.status ? `<a href="${esc(b.status)}" target="_blank" rel="noopener">` : ''}${T.bookNote}${b.date ? ` <time datetime="${esc(b.date)}">${fmtDay(b.date, L)}</time>` : ''}${b.status ? '</a>' : ''}</p>
-        <blockquote><p>“${esc(b.comment)}”</p></blockquote>
-      </div>` : '';
-    return `${text ? `<p>${esc(text)}</p>` : ''}<div class="book">
-        <p class="book-state">${b.done ? `${T.bookDone} <time datetime="${esc(b.done)}">${fmtMonth(b.done, L)}</time>` : T.bookNow}</p>
-        <a href="${esc(b.url)}" target="_blank" rel="noopener"><cite>${esc(b.title)}</cite></a>
-        <p class="book-by">${esc(b.author)}</p>
-        ${b.done ? '' : `<div class="book-progress"><span class="bar" aria-hidden="true"><span style="--p:${p}%"></span></span><span>${p}% ${T.bookRead}</span></div>`}
-      </div>${note}`;
+    const T = ui[L], books = h.books || [];
+    const shelf = (label, list, draw) => list.length ? `<div class="shelf"><p class="shelf-label">${label}</p>${list.map(b => draw(b, L)).join('')}</div>` : '';
+    return `<div class="pop-body">${h[L] ? `<p>${esc(h[L])}</p>` : ''}${shelf(T.shelfRead, books.filter(isRead), readBook)}${shelf(T.bookNow, books.filter(b => !isRead(b)), readingBook)}</div>`;
   }
   function headHTML(s, key, L) {
-    const h = heads[s.t.pt];
-    if (!h || !(h[L] || h.book)) return `<h4>${esc(s.t[L])}</h4>`;
-    return `<div class="head" data-key="${esc(s.t.pt)}"><h4><button type="button" class="head-btn" aria-expanded="false" aria-controls="pop-${key}">${esc(s.t[L])}${h.book ? bookIcon : ''}</button></h4><div class="pop" id="pop-${key}">${popHTML(h, L)}</div></div>`;
+    const h = heads[s.t.pt], has = h && h.books && h.books.length;
+    if (!h || !(h[L] || has)) return `<h4>${esc(s.t[L])}</h4>`;
+    return `<div class="head" data-key="${esc(s.t.pt)}"><h4><button type="button" class="head-btn" aria-expanded="false" aria-controls="pop-${key}">${esc(s.t[L])}${has ? bookIcon : ''}</button></h4><div class="pop" id="pop-${key}">${popHTML(h, L)}</div></div>`;
   }
 
   let firstRender = true;
@@ -776,7 +798,11 @@ section>.sec-h,section>.sec-body{grid-column:1}
     if (open) {
       ontoEl.querySelectorAll('.head.open').forEach(h => { if (h !== head) setHead(h, false); });
       head.classList.remove('below');
-      head.classList.toggle('below', head.getBoundingClientRect().top - head.querySelector('.pop').offsetHeight - 16 < 0);
+      const pop = head.querySelector('.pop');
+      head.classList.toggle('below', head.getBoundingClientRect().top - pop.offsetHeight - 16 < 0);
+      pop.style.setProperty('--dx', '0px');
+      const over = pop.getBoundingClientRect().right - (document.documentElement.clientWidth - 16);
+      if (over > 0) pop.style.setProperty('--dx', -Math.ceil(over) + 'px');
     } else if (pinned === head) pinned = null;
     head.classList.toggle('open', open);
     head.querySelector('.head-btn').setAttribute('aria-expanded', String(open));
@@ -845,24 +871,32 @@ section>.sec-h,section>.sec-body{grid-column:1}
   }));
   render(lang);
 
-  /* Progresso e última atualização dos livros: o workflow "Reading status" lê o Goodreads a cada 3 horas e grava
-     reading.json no ramo reading-status. Se o arquivo não carregar, a tooltip fica com o que está em "heads" */
+  /* Livros das tooltips: o workflow "Reading status" lê o Goodreads a cada 3 horas e grava reading.json no ramo
+     reading-status. Se o arquivo não carregar, a tooltip fica com o que está em "heads" */
   const READING = 'https://raw.githubusercontent.com/PedroFrancaAnacleto/pedrofrancaanacleto.github.io/reading-status/reading.json';
+  const statusUrl = s => /^\d+$/.test(String(s)) ? 'https://www.goodreads.com/user_status/show/' + s
+    : /^https:\/\/www\.goodreads\.com\/user_status\/show\/\d+$/.test(s) ? s : '';
+  const liveBook = u => {
+    const ups = Array.isArray(u.updates) ? u.updates : u.comment ? [u] : [];
+    const r = u.read && typeof u.read === 'object' ? u.read : null;
+    return {
+      progress: pct(u.progress),
+      updates: ups.filter(x => x && typeof x.comment === 'string' && x.comment).slice(0, 3).map(x => ({
+        comment: x.comment, progress: pct(x.progress), status: statusUrl(x.status),
+        date: /^\d{4}-\d{2}-\d{2}$/.test(x.date) ? x.date : ''
+      })),
+      read: r ? {rating: Math.max(0, Math.min(5, Math.round(Number(r.rating) || 0))), review: typeof r.review === 'string' ? r.review : '', truncated: r.truncated === true} : null
+    };
+  };
   fetch(READING).then(r => r.ok ? r.json() : null).then(data => {
     const books = data && data.books;
     if (!books) return;
     let found = false;
-    Object.values(heads).forEach(h => {
-      const u = h.book && books[h.book.id];
-      if (!u) return;
+    Object.values(heads).forEach(h => (h.books || []).forEach(b => {
+      if (!books[b.id]) return;
+      b.live = liveBook(books[b.id]);
       found = true;
-      Object.assign(h.book, {
-        progress: Number(u.progress) || 0,
-        comment: typeof u.comment === 'string' ? u.comment : '',
-        date: /^\d{4}-\d{2}-\d{2}$/.test(u.date) ? u.date : '',
-        status: /^https:\/\/www\.goodreads\.com\/user_status\/show\/\d+$/.test(u.status) ? u.status : ''
-      });
-    });
+    }));
     if (found) ontoEl.querySelectorAll('.head').forEach(el => { const h = heads[el.dataset.key]; if (h) el.querySelector('.pop').innerHTML = popHTML(h, lang); });
   }).catch(() => {});
 }

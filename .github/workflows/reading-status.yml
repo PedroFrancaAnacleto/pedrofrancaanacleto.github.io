@@ -1,6 +1,7 @@
-# Progresso de leitura na tooltip de "Visualização de Dados".
-# A cada 3 horas lê o widget público de atualizações do Goodreads e, quando há uma atualização nova,
-# grava reading.json no ramo "reading-status" (um único commit, sobrescrito a cada mudança).
+# Livros nas tooltips das subcategorias (hoje, "Visualização de Dados").
+# A cada 3 horas lê os widgets públicos do Goodreads (atualizações de leitura e estante "read") e, quando algo
+# muda, grava reading.json no ramo "reading-status" (um único commit, sobrescrito a cada mudança): progresso,
+# as 3 últimas atualizações com comentário de cada livro e, para os lidos, nota e resenha.
 # O site lê esse arquivo em raw.githubusercontent.com. O ramo main não recebe commits deste workflow,
 # então nada muda no seu fluxo de git add/commit/push.
 # Para rodar na hora: aba Actions > Reading status > Run workflow.
