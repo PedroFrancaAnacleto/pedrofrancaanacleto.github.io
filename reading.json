@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "updated": "2026-12-19T10:58:31.602Z",
+  "latest": "1381700363",
+  "books": {
+    "18373": {
+      "title": "Flowers for Algernon",
+      "author": "Daniel Keyes",
+      "updates": [],
+      "read": {
+        "rating": 5,
+        "review": "This is an unbelievably well-written book. Each chapter performs a super relevant role to understand the whole story. The perfection inside the details of Charlie's mind amuses me throughout his pathway. I was worried about the ending of",
+        "truncated": true
+      }
+    },
+    "7962457": {
+      "title": "Quadrivium: The Four Classical Liberal Arts of Number, Geometry, Music, & Cosmology",
+      "author": "John Martineau",
+      "updates": [],
+      "read": {
+        "rating": 4,
+        "review": "In a whole different way, this book teaches us a little bit of the beginning from understanding what numbers really are and what do they stand for. Correlating the Mathematics with the inner beauty of Music Theory and Geometry patterns.",
+        "truncated": true
+      }
+    },
+    "26535513": {
+      "title": "Storytelling with Data",
+      "progress": 9,
+      "progressAt": "1381700363",
+      "updates": [
+        {
+          "status": "1381700363",
+          "date": "2026-12-19",
+          "progress": 9,
+          "comment": "Another huge concept that was presented is Explanatory Data Analysis (which is another initialism for EDA alongside with Exploratory Data Analysis). It's a complementary technique (or tool?) that can reveal the pearls, while the well-known EDA can bring up all the oysters. Side note: the analogy between oysters and pearls."
+        },
+        {
+          "status": "1381665786",
+          "date": "2026-12-18",
+          "progress": 9,
+          "comment": "Just like any other data book I choose to dive in, this is surprising already. I'm being overwhelmed by the precision of its content. Six big concepts were shared in order to be stratified slowly throughout the whole book: context, visual selection, visual modeling, design thinking (not the usual way we're tend to think of this terminology), saturation (pre-focus technique) and focus/audience."
+        }
+      ]
+    },
+    "32191710": {
+      "title": "Astrophysics for People in a Hurry",
+      "author": "Neil deGrasse Tyson",
+      "updates": [],
+      "read": {
+        "rating": 4,
+        "review": "What an amazing book. Very easy to understand from start to finish. It also brings up some good analysis surrounding the most common topics in Astrophysics.",
+        "truncated": false
+      }
+    }
+  }
+}
