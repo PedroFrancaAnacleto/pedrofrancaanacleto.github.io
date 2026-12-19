@@ -1,0 +1,49 @@
+# Progresso de leitura na tooltip de "Visualização de Dados".
+# A cada 3 horas lê o widget público de atualizações do Goodreads e, quando há uma atualização nova,
+# grava reading.json no ramo "reading-status" (um único commit, sobrescrito a cada mudança).
+# O site lê esse arquivo em raw.githubusercontent.com. O ramo main não recebe commits deste workflow,
+# então nada muda no seu fluxo de git add/commit/push.
+# Para rodar na hora: aba Actions > Reading status > Run workflow.
+
+name: Reading status
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reading-status
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recuperar o reading.json atual
+        run: |
+          if git fetch --depth=1 origin reading-status; then
+            git show FETCH_HEAD:reading.json > "$RUNNER_TEMP/previous.json"
+          fi
+
+      - name: Ler o Goodreads
+        id: read
+        run: node .github/scripts/reading-status.mjs "$RUNNER_TEMP/previous.json" "$RUNNER_TEMP/reading.json"
+
+      - name: Publicar no ramo reading-status
+        if: steps.read.outputs.changed == 'true'
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/data"
+          cd "$RUNNER_TEMP/data"
+          git checkout --orphan reading-status
+          git rm -rfq .
+          cp "$RUNNER_TEMP/reading.json" reading.json
+          git add reading.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Update reading status'
+          git push --force origin reading-status
