@@ -521,7 +521,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
      videoTitle (título do iframe) e videoCap (legenda) vão em pt e en. */
   const GH = 'https://github.com/pedrofrancaanacleto/pedrofrancaanacleto.github.io/';
   const projects = [
-    {date:'2026-12', stack:'Microsoft Fabric, Data Factory pipelines, Lakehouse, Parquet, Delta Lake, PySpark, Power Query (M), Microsoft Power BI, DAX, Microsoft Purview', page:GH + 'tree/main/projects/telco',
+    {date:'2026-12', stack:'Microsoft Fabric, Azure Data Factory Pipelines, Lakehouse, Parquet, Delta Lake, PySpark, Power Query (M), Microsoft Power BI, DAX, Microsoft Purview', page:GH + 'tree/main/projects/telco',
      diagram:'projects/telco/docs/architecture.drawio.svg',
      report:{pt:'https://app.powerbi.com/view?r=eyJrIjoiOWEwMDQ2NDQtNTUzNy00MjI1LWIwM2EtMmVkYTAwNzZmOTExIiwidCI6ImE1N2JhMzZjLTEyYjMtNGZiZS1iZDE3LWYwOGJkMWEyOThhNSJ9',
              en:'https://app.powerbi.com/view?r=eyJrIjoiNDA3YmQ4YjYtOTc1OS00NmIwLWEwMDEtZThlZGMyMzk5OWJlIiwidCI6ImE1N2JhMzZjLTEyYjMtNGZiZS1iZDE3LWYwOGJkMWEyOThhNSJ9'},
@@ -544,7 +544,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
      en:{title:'End-to-end churn analytics on Microsoft Fabric', summary:'Churn analysis on a public telecom dataset, taken from raw files to a decision-ready report. A Microsoft Fabric pipeline ingests the data, PySpark notebooks shape it into a star schema behind quality gates that stop bad data before it lands, and each of the 18 DAX metrics is defined once and catalogued for governance. One semantic model serves the Power BI report in English and Portuguese: who left, why, and which customers to retain first.',
          diagramAlt:'Project flow: a Fabric pipeline copies the Hugging Face files into the lakehouse bronze layer; PySpark notebooks build the silver and gold layers (star schema); the semantic model imports the gold layer from OneLake and feeds the Power BI report.'}},
     {date:'2023-07', video:'5haUI_Hu1CE',
-     stack:{pt:'Redmine, Letramento em dados, Cultura de dados, Melhoria contínua, Gestão de demandas',
+     stack:{pt:'Redmine, Alfabetização em Dados, Cultura de Dados, Melhoria Contínua, Gestão de Demandas',
             en:'Redmine, Data Literacy, Data Culture, Continuous Improvement, Demand Management'},
      pt:{title:'Gestão de demandas de BI com Redmine', summary:'Implantação do Redmine como canal único de demandas da área de Business Intelligence, adotado por toda a empresa. Novas funcionalidades em dashboards, automações de fluxos de dados, correções e erros passam a ser registrados como chamados, cada um classificado como Defeito, Funcionalidade, Suporte ou Épico. No vídeo, apresento como identificar o tipo certo, abrir um chamado completo e acompanhar o andamento da demanda na plataforma. Mostro também a wiki como base de conhecimento compartilhada, em que as áreas registram lições aprendidas e alinham regras de negócio, e como centralizar o atendimento eleva a qualidade do serviço e amadurece a cultura de dados da empresa.',
          videoTitle:'Vídeo: implantação do Redmine para a gestão de demandas de BI', videoCap:'Vídeo de 12 minutos no YouTube.'},
