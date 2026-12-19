@@ -372,7 +372,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
       empty: 'Os primeiros estudos de caso serão publicados aqui.',
       caseStudy: 'Estudo de caso', repo: 'Repositório',
       artifacts: 'Artefatos do projeto', diagramCap: 'Fluxo da solução, do Hugging Face ao Power BI. Clique para ver em tamanho real.',
-      reportOpen: 'Ver relatório interativo', reportHide: 'Fechar relatório', reportNew: 'Abrir em nova aba', reportTitle: 'Relatório interativo no Power BI', videoOpen: 'Abrir no YouTube',
+      reportOpen: 'Ver relatório interativo', reportHide: 'Ocultar relatório', reportNew: 'Abrir em nova aba', reportTitle: 'Relatório interativo no Power BI', videoOpen: 'Abrir no YouTube',
       role: 'Liderança técnica de dados, generalista de dados, engenheiro de IA e estatístico',
       lead: 'Elaboro soluções de dados ponta a ponta para transformar dados brutos em decisões informadas.',
       treeCap: 'Competências por categoria: cada ponto é uma ferramenta, linguagem ou prática. Selecione um ramo para ver os detalhes.',
@@ -400,7 +400,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
       empty: 'The first case studies will be published here.',
       caseStudy: 'Case study', repo: 'Repository',
       artifacts: 'Project artifacts', diagramCap: 'Solution flow, from Hugging Face to Power BI. Select to view full size.',
-      reportOpen: 'View interactive report', reportHide: 'Close report', reportNew: 'Open in a new tab', reportTitle: 'Interactive report in Power BI', videoOpen: 'Open on YouTube',
+      reportOpen: 'View interactive report', reportHide: 'Hide report', reportNew: 'Open in a new tab', reportTitle: 'Interactive report in Power BI', videoOpen: 'Open on YouTube',
       role: 'Data technical lead, data generalist, AI engineer and statistician',
       lead: 'I craft end-to-end data solutions to turn raw data into informed decisions.',
       treeCap: 'Skills by category: each dot is a tool, language or practice. Select a branch to see the details.',
@@ -648,12 +648,13 @@ section>.sec-h,section>.sec-body{grid-column:1}
       : `<div class="empty">${T.empty}</div>`;
   }
 
-  /* Relatório do Power BI no cartão do projeto: só carrega quando o visitante pede (nada da Microsoft
-     carrega antes) e segue o idioma da página; a troca de idioma recria o cartão com o link do outro idioma */
-  const openReports = new Set();
+  /* Relatório do Power BI no cartão do projeto: é o entregável, então já aparece aberto; o iframe só carrega
+     quando chega perto da tela, e o visitante pode ocultá-lo. Segue o idioma da página: a troca de idioma
+     recria o cartão com o link do outro idioma */
+  const openReports = new Set(projects.flatMap((p, i) => p.report ? [i] : []));
   function reportPanel(i, L) {
     const p = projects[i], T = ui[L], url = p.report[L] || p.report.pt, title = (p[L] || p.pt).title;
-    return `<div class="report" id="report-${i}"><iframe src="${esc(url)}" title="${esc(T.reportTitle + ': ' + title)}" allowfullscreen></iframe><a href="${esc(url)}" target="_blank" rel="noopener">${T.reportNew}</a></div>`;
+    return `<div class="report" id="report-${i}"><iframe src="${esc(url)}" title="${esc(T.reportTitle + ': ' + title)}" loading="lazy" allowfullscreen></iframe><a href="${esc(url)}" target="_blank" rel="noopener">${T.reportNew}</a></div>`;
   }
   document.getElementById('projects').addEventListener('click', e => {
     const btn = e.target.closest('.report-toggle');
