@@ -132,8 +132,8 @@ h2{font-size:var(--t-h2);letter-spacing:-.006em}
 .genus>header p{font:var(--t-meta)/1.5 var(--sans);color:var(--soft);margin-top:6px}
 .species{border-left:1px solid var(--line);padding-left:20px;display:grid;gap:14px}
 .species>div{scroll-margin-top:24px;border-radius:6px;transition:background-color .6s}
-.species>div:target{background:var(--tag);box-shadow:0 0 0 8px var(--tag);animation:arrive 1.4s ease-out}
-@keyframes arrive{from{background:color-mix(in srgb,var(--acc) 22%,var(--tag));box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 22%,var(--tag))}}
+.species>div:target{background:var(--tag);outline:8px solid var(--tag);animation:arrive 1.4s ease-out}
+@keyframes arrive{from{background:color-mix(in srgb,var(--acc) 22%,var(--tag));outline-color:color-mix(in srgb,var(--acc) 22%,var(--tag))}}
 .species h4{margin:0 0 6px;font:600 var(--t-meta) var(--sans);color:var(--soft)}
 .items{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .items li{position:relative;font:var(--t-meta)/1.5 var(--sans);padding:3px 10px;border-radius:4px;background:var(--surface);border:1px solid var(--line);cursor:default;transition:background-color .15s,border-color .15s,color .15s}
@@ -176,6 +176,12 @@ h2{font-size:var(--t-h2);letter-spacing:-.006em}
 .diagram a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
 .diagram img{display:block;width:100%;height:auto}
 .diagram figcaption{margin-top:8px;font:var(--t-fine)/1.5 var(--sans);color:var(--soft)}
+/* vídeo do projeto (YouTube sem cookies): carrega só quando a seção chega perto da tela */
+.video{grid-column:1/-1;margin:0}
+.video iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;background:var(--tag)}
+.video figcaption{margin-top:8px;font:var(--t-fine)/1.5 var(--sans);color:var(--soft)}
+.video figcaption a{font-weight:500}
+.video figcaption a::after{content:" ↗"}
 .empty{margin-top:24px;border:1px dashed var(--line);border-radius:6px;padding:28px;color:var(--soft);text-align:center}
 
 /* certificados */
@@ -279,7 +285,7 @@ section>.sec-h,section>.sec-body{grid-column:1}
 <section id="projetos">
   <h2 class="sec-h"><button type="button" class="sec-toggle" aria-expanded="true" aria-controls="projetos-body"><span data-t="navProjects">Projetos</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
   <div class="sec-body" id="projetos-body">
-  <p class="note" data-t="projNote">Estudos de caso com código, modelo de dados e decisões técnicas publicados no GitHub.</p>
+  <p class="note" data-t="projNote">Estudos de caso com código, modelo de dados e decisões técnicas, e implantações apresentadas em vídeo.</p>
   <div id="projects"></div>
   </div>
 </section>
@@ -362,11 +368,11 @@ section>.sec-h,section>.sec-body{grid-column:1}
       about4: 'Essa história também cabe em pouco mais de um minuto. CONTAGEM é uma animação em pixel art que rebobina dos agentes de IA de hoje até um censo de 1749, para lembrar que todo dado começa em uma pessoa.',
       filmTitle: 'CONTAGEM, animação em pixel art', filmCap: 'CONTAGEM · pixel art e narração, 1min14s',
       skillsNote: 'Organizadas do geral ao específico: cada categoria se divide em subcategorias, e cada uma reúne as ferramentas, linguagens ou práticas que pertencem a ela.',
-      projNote: 'Estudos de caso com código, modelo de dados e decisões técnicas publicados no GitHub.',
+      projNote: 'Estudos de caso com código, modelo de dados e decisões técnicas, e implantações apresentadas em vídeo.',
       empty: 'Os primeiros estudos de caso serão publicados aqui.',
       caseStudy: 'Estudo de caso', repo: 'Repositório',
       artifacts: 'Artefatos do projeto', diagramCap: 'Fluxo da solução, do Hugging Face ao Power BI. Clique para ver em tamanho real.',
-      reportOpen: 'Ver relatório interativo', reportHide: 'Fechar relatório', reportNew: 'Abrir em nova aba', reportTitle: 'Relatório interativo no Power BI',
+      reportOpen: 'Ver relatório interativo', reportHide: 'Fechar relatório', reportNew: 'Abrir em nova aba', reportTitle: 'Relatório interativo no Power BI', videoOpen: 'Abrir no YouTube',
       role: 'Liderança técnica de dados, generalista de dados, engenheiro de IA e estatístico',
       lead: 'Elaboro soluções de dados ponta a ponta para transformar dados brutos em decisões informadas.',
       treeCap: 'Competências por categoria: cada ponto é uma ferramenta, linguagem ou prática. Selecione um ramo para ver os detalhes.',
@@ -390,11 +396,11 @@ section>.sec-h,section>.sec-body{grid-column:1}
       about4: 'This story also fits in just over a minute. CONTAGEM (“counting”) is a pixel-art animation that rewinds from today\'s AI agents to a 1749 census, as a reminder that every data point starts with a person.',
       filmTitle: 'CONTAGEM, a pixel-art animation', filmCap: 'CONTAGEM · pixel art and narration in Portuguese, 1:14',
       skillsNote: 'Organized from general to specific: each category splits into subcategories, and each subcategory groups the tools, languages or practices that belong to it.',
-      projNote: 'Case studies with code, data model and technical decisions published on GitHub.',
+      projNote: 'Case studies with code, data models and technical decisions, and rollouts presented on video.',
       empty: 'The first case studies will be published here.',
       caseStudy: 'Case study', repo: 'Repository',
       artifacts: 'Project artifacts', diagramCap: 'Solution flow, from Hugging Face to Power BI. Select to view full size.',
-      reportOpen: 'View interactive report', reportHide: 'Close report', reportNew: 'Open in a new tab', reportTitle: 'Interactive report in Power BI',
+      reportOpen: 'View interactive report', reportHide: 'Close report', reportNew: 'Open in a new tab', reportTitle: 'Interactive report in Power BI', videoOpen: 'Open on YouTube',
       role: 'Data technical lead, data generalist, AI engineer and statistician',
       lead: 'I craft end-to-end data solutions to turn raw data into informed decisions.',
       treeCap: 'Skills by category: each dot is a tool, language or practice. Select a branch to see the details.',
@@ -497,19 +503,25 @@ section>.sec-h,section>.sec-body{grid-column:1}
     {title:'Industrial Data Fundamentals Learning Path', by:'Industrial Digital Academy · Cognite', date:'2025-03-14', url:sj('kskgoxc6c9n3')}
   ];
   const fmtDate = (d, L) => new Date(d + 'T12:00:00').toLocaleDateString(L === 'pt' ? 'pt-BR' : 'en-US', {month:'short', year:'numeric'});
+  /* mês e ano por extenso a partir de 'AAAA-MM' (ISO 8601): "dezembro de 2026" / "December 2026" */
+  const fmtMonth = (d, L) => new Date(d + '-01T12:00:00').toLocaleDateString(L === 'pt' ? 'pt-BR' : 'en-US', {month:'long', year:'numeric'});
 
   /* Projetos: adicione um objeto por projeto, com textos nos dois idiomas. Exemplo:
-     {year:'2027', stack:'Power BI, Fabric', repo:'https://github.com/...', page:'projetos/nome.html',
+     {date:'2027-03', stack:'Power BI, Fabric', repo:'https://github.com/...', page:'projetos/nome.html',
       artifacts:[{href:'https://github.com/...', pt:['Nome do artefato', 'O que ele mostra.'], en:['Artifact name', 'What it shows.']}],
       diagram:'projetos/nome/arquitetura.svg',
       pt:{title:'Nome do projeto', summary:'O problema, o que foi construído e por que importa.', diagramAlt:'O que o diagrama mostra.'},
       en:{title:'Project name', summary:'The problem, what was built and why it matters.', diagramAlt:'What the diagram shows.'}}
      artifacts (só o que um visitante abre e entende sozinho, na ordem do processo) e diagram são opcionais:
      sem artifacts o cartão ocupa a largura toda.
-     report (opcional) leva os links do Publish to web do Power BI, um por idioma: report:{pt:'https://app.powerbi.com/view?r=...', en:'...'} */
+     report (opcional) leva os links do Publish to web do Power BI, um por idioma: report:{pt:'https://app.powerbi.com/view?r=...', en:'...'}
+     date é o mês no formato ISO 8601 'AAAA-MM'. stack aceita um texto único (nomes de produtos)
+     ou {pt, en} quando lista conceitos que mudam com o idioma.
+     video (opcional) é o ID do vídeo no YouTube, exibido abaixo da descrição pelo youtube-nocookie.com;
+     videoTitle (título do iframe) e videoCap (legenda) vão em pt e en. */
   const GH = 'https://github.com/pedrofrancaanacleto/pedrofrancaanacleto.github.io/';
   const projects = [
-    {year:'2026', stack:'Microsoft Fabric, PySpark, Delta Lake, Power BI, DAX', page:GH + 'tree/main/projects/telco',
+    {date:'2026-12', stack:'Microsoft Fabric, Data Factory pipelines, Lakehouse, Parquet, Delta Lake, PySpark, Power Query (M), Microsoft Power BI, DAX, Microsoft Purview', page:GH + 'tree/main/projects/telco',
      diagram:'projects/telco/docs/architecture.drawio.svg',
      report:{pt:'https://app.powerbi.com/view?r=eyJrIjoiOWEwMDQ2NDQtNTUzNy00MjI1LWIwM2EtMmVkYTAwNzZmOTExIiwidCI6ImE1N2JhMzZjLTEyYjMtNGZiZS1iZDE3LWYwOGJkMWEyOThhNSJ9',
              en:'https://app.powerbi.com/view?r=eyJrIjoiNDA3YmQ4YjYtOTc1OS00NmIwLWEwMDEtZThlZGMyMzk5OWJlIiwidCI6ImE1N2JhMzZjLTEyYjMtNGZiZS1iZDE3LWYwOGJkMWEyOThhNSJ9'},
@@ -518,8 +530,8 @@ section>.sec-h,section>.sec-body{grid-column:1}
         pt:['Diagrama de arquitetura', 'O fluxo completo da solução, do Hugging Face ao Power BI, editável no draw.io.'],
         en:['Architecture diagram', 'The complete solution flow, from Hugging Face to Power BI, editable in draw.io.']},
        {href:'projects/telco/docs/star-schema.drawio.svg',
-        pt:['Modelo estrela', 'As seis tabelas do modelo semântico, com chaves, colunas, tipos e a direção dos filtros entre elas.'],
-        en:['Star schema', 'The six tables of the semantic model, with keys, columns, types and how filters flow between them.']},
+        pt:['Modelo semântico', 'As seis tabelas do modelo estrela, com chaves, colunas, tipos e a direção dos filtros entre elas.'],
+        en:['Semantic model', 'The six tables of the star schema, with keys, columns, types and how filters flow between them.']},
        {href:GH + 'blob/main/projects/telco/docs/kpi-catalog.md',
         pt:['Dicionário de KPIs', 'As 18 métricas com ID, definição, fórmula, unidade e linhagem, prontas para o glossário do Purview e o catálogo do Fabric.'],
         en:['KPI dictionary', 'All 18 metrics with ID, definition, formula, unit and lineage, ready for the Purview glossary and the Fabric catalog.']},
@@ -527,10 +539,17 @@ section>.sec-h,section>.sec-body{grid-column:1}
         pt:['Registro de decisões', 'As 14 decisões que moldaram o projeto, da ingestão à publicação, com o motivo de cada uma.'],
         en:['Decision log', 'The 14 decisions that shaped the project, from ingestion to publishing, and the reason for each.']}
      ],
-     pt:{title:'Churn de clientes em telecom', summary:'Análise de churn sobre um conjunto de dados público de telecom, do arquivo bruto ao relatório pronto para decisão. Um pipeline no Microsoft Fabric ingere os dados, notebooks PySpark os organizam em um modelo estrela com validações que barram dados ruins antes da gravação, e cada uma das 18 métricas DAX tem uma única definição, catalogada para governança. Um só modelo semântico alimenta o relatório em Power BI em português e inglês: quem saiu, por quê e quem reter primeiro.',
+     pt:{title:'Análise de churn ponta a ponta no Microsoft Fabric', summary:'Análise de churn sobre um conjunto de dados público de telecom, do arquivo bruto ao relatório pronto para decisão. Um pipeline no Microsoft Fabric ingere os dados, notebooks PySpark os organizam em um modelo estrela com validações que barram dados ruins antes da gravação, e cada uma das 18 métricas DAX tem uma única definição, catalogada para governança. Um só modelo semântico alimenta o relatório em Power BI em português e inglês: quem saiu, por quê e quem reter primeiro.',
          diagramAlt:'Fluxo do projeto: o pipeline do Fabric copia os arquivos do Hugging Face para a camada bronze do lakehouse; notebooks PySpark geram as camadas prata e ouro (modelo estrela); o modelo semântico importa a camada ouro do OneLake e alimenta o relatório Power BI.'},
-     en:{title:'Telco customer churn', summary:'Churn analysis on a public telecom dataset, taken from raw files to a decision-ready report. A Microsoft Fabric pipeline ingests the data, PySpark notebooks shape it into a star schema behind quality gates that stop bad data before it lands, and each of the 18 DAX metrics is defined once and catalogued for governance. One semantic model serves the Power BI report in English and Portuguese: who left, why, and which customers to retain first.',
-         diagramAlt:'Project flow: a Fabric pipeline copies the Hugging Face files into the lakehouse bronze layer; PySpark notebooks build the silver and gold layers (star schema); the semantic model imports the gold layer from OneLake and feeds the Power BI report.'}}
+     en:{title:'End-to-end churn analytics on Microsoft Fabric', summary:'Churn analysis on a public telecom dataset, taken from raw files to a decision-ready report. A Microsoft Fabric pipeline ingests the data, PySpark notebooks shape it into a star schema behind quality gates that stop bad data before it lands, and each of the 18 DAX metrics is defined once and catalogued for governance. One semantic model serves the Power BI report in English and Portuguese: who left, why, and which customers to retain first.',
+         diagramAlt:'Project flow: a Fabric pipeline copies the Hugging Face files into the lakehouse bronze layer; PySpark notebooks build the silver and gold layers (star schema); the semantic model imports the gold layer from OneLake and feeds the Power BI report.'}},
+    {date:'2023-07', video:'5haUI_Hu1CE',
+     stack:{pt:'Redmine, Letramento em dados, Cultura de dados, Melhoria contínua, Gestão de demandas',
+            en:'Redmine, Data Literacy, Data Culture, Continuous Improvement, Demand Management'},
+     pt:{title:'Gestão de demandas de BI com Redmine', summary:'Implantação do Redmine como canal único de demandas da área de Business Intelligence, adotado por toda a empresa. Novas funcionalidades em dashboards, automações de fluxos de dados, correções e erros passam a ser registrados como chamados, cada um classificado como Defeito, Funcionalidade, Suporte ou Épico. No vídeo, apresento como identificar o tipo certo, abrir um chamado completo e acompanhar o andamento da demanda na plataforma. Mostro também a wiki como base de conhecimento compartilhada, em que as áreas registram lições aprendidas e alinham regras de negócio, e como centralizar o atendimento eleva a qualidade do serviço e amadurece a cultura de dados da empresa.',
+         videoTitle:'Vídeo: implantação do Redmine para a gestão de demandas de BI', videoCap:'Vídeo de 12 minutos no YouTube.'},
+     en:{title:'BI demand management with Redmine', summary:'A company-wide rollout of Redmine as the single intake channel for the Business Intelligence team. Dashboard features, data automation flows, fixes and errors are all logged as tickets, each classified as a Bug, Feature, Support or Epic. In the video, I walk through choosing the right type, writing a complete ticket and tracking its progress on the platform. I also present the wiki as a shared knowledge base where departments record lessons learned and align business rules, and show how centralizing requests raises service quality and matures the company\'s data culture.',
+         videoTitle:'Video: rolling out Redmine for BI demand management', videoCap:'12-minute video on YouTube, in Portuguese.'}}
   ];
 
   const tr = (v, L) => typeof v === 'string' ? v : v[L];
@@ -611,16 +630,19 @@ section>.sec-h,section>.sec-body{grid-column:1}
     document.getElementById('edu').innerHTML = edu.map(e => `<div><strong>${esc(e[L][0])}</strong><span>${esc(e[L][1])}</span></div>`).join('');
 
     document.getElementById('projects').innerHTML = projects.length
-      ? `<div class="projects">${projects.map((p, i) => { const x = p[L] || p.pt; return `
+      ? `<div class="projects">${projects.map((p, i) => { const x = p[L] || p.pt;
+          const links = `${p.page ? `<a href="${esc(p.page)}">${T.caseStudy}</a>` : ''}${p.report ? `<button type="button" class="report-toggle" data-report="${i}" aria-expanded="${openReports.has(i)}" aria-controls="report-${i}">${openReports.has(i) ? T.reportHide : T.reportOpen}</button>` : ''}${p.repo ? `<a href="${esc(p.repo)}">${T.repo}</a>` : ''}${p.date ? `<time datetime="${esc(p.date)}">${fmtMonth(p.date, L)}</time>` : ''}`;
+          return `
           <article class="project${p.artifacts ? '' : ' solo'}">
             <div>
               <h3>${esc(x.title)}</h3>
               <p class="summary">${esc(x.summary || '')}</p>
-              ${p.stack ? `<p class="stack">${esc(p.stack)}</p>` : ''}
-              <div class="links">${p.page ? `<a href="${esc(p.page)}">${T.caseStudy}</a>` : ''}${p.report ? `<button type="button" class="report-toggle" data-report="${i}" aria-expanded="${openReports.has(i)}" aria-controls="report-${i}">${openReports.has(i) ? T.reportHide : T.reportOpen}</button>` : ''}${p.repo ? `<a href="${esc(p.repo)}">${T.repo}</a>` : ''}${p.year ? `<time datetime="${esc(p.year)}">${esc(p.year)}</time>` : ''}</div>
+              ${p.stack ? `<p class="stack">${esc(tr(p.stack, L))}</p>` : ''}
+              ${links ? `<div class="links">${links}</div>` : ''}
             </div>
             ${p.artifacts ? `<aside class="artifacts" aria-labelledby="art-${i}"><h4 id="art-${i}">${T.artifacts}</h4><ul>${p.artifacts.map(a => { const [name, note] = a[L] || a.pt; return `<li><a href="${esc(a.href)}">${esc(name)}</a><p>${esc(note)}</p></li>`; }).join('')}</ul></aside>` : ''}
             ${p.diagram ? `<figure class="diagram"><a href="${esc(p.diagram)}" target="_blank" rel="noopener"><img src="${esc(p.diagram)}" width="1480" height="380" alt="${esc(x.diagramAlt || '')}"></a><figcaption>${T.diagramCap}</figcaption></figure>` : ''}
+            ${p.video ? `<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(p.video)}" title="${esc(x.videoTitle || x.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption>${x.videoCap ? `${esc(x.videoCap)} ` : ''}<a href="https://www.youtube.com/watch?v=${esc(p.video)}" target="_blank" rel="noopener">${T.videoOpen}</a></figcaption></figure>` : ''}
             ${p.report && openReports.has(i) ? reportPanel(i, L) : ''}
           </article>`; }).join('')}</div>`
       : `<div class="empty">${T.empty}</div>`;

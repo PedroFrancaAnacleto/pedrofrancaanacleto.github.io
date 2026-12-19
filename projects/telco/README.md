@@ -1,4 +1,4 @@
-# Telco customer churn: Microsoft Fabric + Power BI
+# End-to-end churn analytics on Microsoft Fabric
 
 An end-to-end analytics project on a churn dataset for a fictional telecom company (7,043 customers in California, Q3 snapshot). A Fabric pipeline ingests the raw data into a medallion lakehouse, and a Power BI report explains who left, why, and which customers to save next.
 
